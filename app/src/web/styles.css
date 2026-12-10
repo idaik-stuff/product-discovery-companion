@@ -1,0 +1,2493 @@
+:root {
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --text: #1f2328;
+  --muted: #6a6f76;
+  --line: #dcdde0;
+  --accent: #2f5bd3;
+  --error: #b42318;
+  --ok: #1a7f37;
+  --frame: #eceef1;
+  --outcome: #ece5fb;
+  --userTypes: #dcf3ef;
+  --opportunity: #fff3c4;
+  --white: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  padding: 0 0.4rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.brand {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.page {
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.error {
+  color: var(--error);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.list {
+  padding-left: 1.2rem;
+}
+
+.inline-form,
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 520px;
+}
+
+.stack-form label,
+.inline-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+fieldset label {
+  flex-direction: row !important;
+  align-items: center;
+}
+
+fieldset input[type="radio"] {
+  width: auto;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Session screen: tree left, question area right */
+.session {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.2fr);
+  gap: 1rem;
+  padding: 1rem;
+  align-items: start;
+}
+
+/* CHG-037: a grid child never grows past its column (one-line texts and the matrix scroll or clip inside it). */
+.session > * {
+  min-width: 0;
+}
+
+.tree,
+.question-area {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.block-title {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tree-step {
+  border-left: 3px solid var(--line);
+  padding: 0.3rem 0 0.3rem 0.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.tree-step.is-current {
+  border-left-color: var(--accent);
+}
+
+.tree-step.status-skipped .tree-step-name {
+  color: var(--muted);
+}
+
+.tree-step-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* CHG-050: shown on hover or focus of an earlier step, so the tree stays quiet. */
+.tree-step-name .go-back {
+  font-weight: 400;
+  font-size: 0.8rem;
+  opacity: 0;
+}
+.tree-step:hover .go-back,
+.tree-step .go-back:focus-visible {
+  opacity: 1;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  margin: 0.4rem 0;
+}
+
+.card .asked {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.card .verbatim {
+  margin: 0;
+}
+
+.card-frame {
+  background: var(--frame);
+}
+.card-outcome {
+  background: var(--outcome);
+}
+.card-userTypes {
+  background: var(--userTypes);
+}
+.card-opportunity {
+  background: var(--opportunity);
+}
+/* CHG-005: stakeholder beliefs; their tag says they still need users to confirm them. */
+.card-hypothesis,
+.card-idea {
+  background: var(--white);
+}
+
+/* CHG-012: assumption map */
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+.map-grid .axis {
+  grid-column: 1 / -1;
+  font-size: 0.85em;
+  color: #666;
+}
+.map-grid .axis-x {
+  text-align: right;
+}
+.quadrant {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  min-height: 7rem;
+}
+.quadrant.first {
+  border: 2px solid #d9a400;
+  background: #fffbea;
+}
+.quadrant h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.95em;
+}
+.map-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.map-card {
+  margin: 0.25rem 0;
+}
+.map-card.selected {
+  background: #eef3ff;
+}
+.map-card input[type="checkbox"] {
+  width: auto;
+}
+.hint-panel {
+  border: 1px dashed #b8c7f2;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  background: #f7f9fe;
+}
+.evidence-rows {
+  list-style: none;
+  padding: 0;
+}
+.evidence-rows li.contradicts .tag {
+  background: #fde2e2;
+}
+.suggested-side {
+  border-style: dashed;
+}
+.place-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+.map-card button.link {
+  text-align: left;
+}
+
+/* CHG-011: assumptions */
+.walk > li {
+  border-left: 2px solid var(--line);
+  padding: 0.3rem 0 0.3rem 0.6rem;
+  margin: 0.6rem 0;
+}
+.walk .step-text {
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+.assumption-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.2rem 0;
+}
+.assumption-list li {
+  margin: 0.2rem 0;
+}
+.assumption-list li.just-added {
+  background: #fff8d6;
+}
+.add-assumption input {
+  flex: 1 1 auto;
+}
+.add-assumption select,
+.add-assumption button,
+.converge select,
+.converge input[type="checkbox"] {
+  width: auto;
+}
+.guide-box {
+  border: 1px dashed #b8c7f2;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  margin: 0.3rem 0;
+  background: #f7f9fe;
+}
+.converge {
+  list-style: none;
+  padding: 0;
+}
+.converge li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.3rem 0;
+}
+.converge-text {
+  flex: 1 1 18rem;
+}
+.converge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.converge-actions select {
+  max-width: 14rem;
+}
+
+/* CHG-010: ideation */
+.pinned-card {
+  border: 1px solid #b8c7f2;
+  background: #eef2fc;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  margin: 0.8rem 0;
+}
+.pinned-card h2 {
+  margin: 0.1rem 0 0.3rem;
+}
+.idea-list {
+  list-style: none;
+  padding: 0;
+}
+.idea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+  margin: 0.3rem 0;
+}
+.idea.chosen {
+  border-color: var(--accent);
+  background: #eef2fc;
+}
+.idea label {
+  flex: 1 1 18rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.idea input[type="checkbox"],
+.idea select {
+  width: auto;
+  flex: 0 0 auto;
+}
+.notice.warn {
+  background: #fff3e0;
+  border-color: #f0c27b;
+}
+.story-map li {
+  margin: 0.3rem 0;
+}
+
+/* CHG-009: prioritization */
+/* The matrix needs room for four columns of hints. */
+.page.prioritize {
+  max-width: 1200px;
+}
+.matrix th:first-child {
+  width: 22%;
+}
+
+.matrix-wrap {
+  overflow-x: auto;
+}
+.matrix {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+}
+.matrix th,
+.matrix td {
+  border: 1px solid var(--line);
+  padding: 0.4rem;
+  vertical-align: top;
+  text-align: left;
+}
+.matrix tr.is-target {
+  background: #eef2fc;
+}
+.matrix .hint-text {
+  margin: 0 0 0.3rem;
+  padding-left: 1rem;
+  color: var(--muted);
+}
+.matrix .hint-text.unknown {
+  padding-left: 0;
+  font-weight: 600;
+}
+.tag.tag-target {
+  background: var(--accent);
+  color: #fff;
+}
+.decision-log .superseded {
+  color: var(--muted);
+}
+
+/* CHG-008b: suspected pains, contradictions */
+.tag.suspected-heard {
+  background: #d7eedc;
+  color: #1a5c2c;
+}
+.tag.suspected-not-heard {
+  background: var(--frame);
+}
+.tag.suspected-contradicted,
+.tag.tag-conflict {
+  background: #fde2e1;
+  color: #8a1c17;
+}
+.conflict-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin: 0.4rem 0;
+}
+
+/* CHG-008a: merge review and product tree */
+.merge-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.merge-list {
+  padding-left: 0;
+  list-style: none;
+}
+.merge-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+.merge-row .link {
+  text-align: left;
+}
+.merge-row.is-current {
+  background: #eef2fc;
+}
+.merge-row.decision-rejected .link {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.merge-panel .proposal-box {
+  border: 1px solid #b8c7f2;
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  margin: 0.6rem 0;
+}
+.merge-panel .why {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.node-list {
+  list-style: none;
+  padding-left: 1rem;
+  margin: 0.2rem 0;
+}
+.tree-group > .node-list {
+  padding-left: 0;
+}
+.node {
+  border-left: 2px solid var(--line);
+  padding: 0.25rem 0 0.25rem 0.6rem;
+  margin: 0.3rem 0;
+}
+.node.orphaned .node-text {
+  color: var(--muted);
+}
+.node-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.tag.counter {
+  background: #d7eedc;
+  color: #1a5c2c;
+}
+.evidence {
+  margin: 0.2rem 0 0;
+  padding-left: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+a.button {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+a.button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* CHG-007: opportunity types and the user's exact words */
+.tag.tag-type {
+  margin: 0 0.2rem 0 0;
+}
+.tag-pain {
+  background: #fde2e1;
+  color: #8a1c17;
+}
+.tag-need {
+  background: #e3eaff;
+  color: #1f3f99;
+}
+.tag-desire {
+  background: #dcf3ef;
+  color: #0b5e52;
+}
+.tag-idea {
+  background: #f3ecd9;
+  color: #6b4e00;
+}
+.suggestion .quote,
+.card .quote {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+/* CHG-006b: story so far and Block A summary, at the top of the tree */
+.tree-banner {
+  border: 1px solid #b8c7f2;
+  background: #eef2fc;
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  margin: 0 0 0.6rem;
+}
+
+.tree-banner .banner-head {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tree-banner .banner-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* CHG-017: the story so far stays on one line; the full text is in its tooltip. */
+.tree-banner .banner-text.one-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: help;
+}
+
+.tree-banner .banner-text.stale {
+  color: var(--muted);
+}
+
+.tree-banner .banner-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+}
+
+.tree-banner .banner-note.warn {
+  color: #8a5a00;
+}
+
+.tree-banner .error-text {
+  color: var(--error);
+}
+
+.tree-counter {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+/* CHG-006a: Block A paragraph, proposals and the Agreed chip */
+.say {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--accent);
+  background: #eef2fc;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.45;
+}
+
+/* The paragraph to say stays on one line until clicked; the full text is in its tooltip. */
+.say {
+  cursor: pointer;
+}
+
+.say.one-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The proposal tag and its reason sit on one line above the text the PM says. */
+.suggestion .option-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.15rem;
+}
+
+.suggestion .option-text {
+  display: block;
+}
+
+.suggestion .why {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* CHG-019: limits (not goals) in Business goal: the money or timing question and the guardrail. */
+.tag.tag-limit,
+.tag.tag-guardrail,
+.tag.tag-proposal.tag-guardrail,
+.tag.tag-proposal.tag-limit {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+
+.card .tag-limit,
+.card .tag-guardrail {
+  display: inline-block;
+  margin: 0.3rem 0.3rem 0 0;
+}
+
+/* CHG-020: Rationale part labels and the thesis. */
+.tag.tag-part,
+.tag.tag-proposal.tag-part {
+  background: #e6f4ea;
+  color: #1e6b35;
+}
+
+.card .tag-part {
+  display: inline-block;
+  margin: 0.3rem 0.3rem 0 0;
+}
+
+.thesis-section button {
+  margin-top: 0.4rem;
+}
+
+.options-heading {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0.6rem 0 0.3rem;
+}
+
+/* CHG-025: User types (step 6) sections, shared cards in a new round, and the end of Block B. */
+.options-subheading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0.5rem 0 0.2rem;
+}
+
+.explored ul {
+  margin: 0.2rem 0 0.4rem;
+  padding-left: 1.2rem;
+}
+
+.card .tag-shared {
+  display: inline-block;
+  margin: 0.3rem 0.3rem 0 0;
+}
+
+.what-next {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.what-next h3 {
+  margin-top: 0;
+}
+
+.what-next .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.next-form {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.next-form label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.tag.tag-proposal {
+  background: #e3eaff;
+  color: var(--accent);
+  margin: 0 0.2rem 0 0;
+}
+
+.answer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.card .tag-kind {
+  display: inline-block;
+  margin: 0.3rem 0 0;
+  background: #f3ecd9;
+}
+
+.card-evidence,
+.card-context,
+.card-alternatives {
+  background: var(--white);
+}
+
+.session-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.badge.block-A {
+  background: #5b6470;
+}
+
+.badge.block-B {
+  background: #0f7b6c;
+}
+
+.step-header h2 {
+  margin: 0.4rem 0 0.2rem;
+}
+
+/* CHG-026: the user type being worked on, next to the step title. */
+.step-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.8rem;
+  min-width: 0;
+}
+
+.step-title-row h2 {
+  flex: none;
+  max-width: 100%;
+}
+
+/*
+ * Beside the title when there is room for it; a long name is shortened with "…" (full text on
+ * hover). CHG-028: never squeezed below a readable width; with a long title it goes under it.
+ */
+.user-type-chip {
+  display: inline-block;
+  flex: 0 1 auto;
+  min-width: min(12rem, 100%);
+  max-width: 28rem;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid #0f7b6c;
+  border-radius: 999px;
+  background: var(--userTypes);
+  color: #0b5c51;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* CHG-026: the stakeholder's note at the end of User types: a belief, kept apart. */
+.stakeholder-note {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--muted);
+  border-radius: 6px;
+  background: var(--frame);
+}
+
+.stakeholder-note h3 {
+  margin-top: 0;
+}
+
+.stakeholder-note label {
+  display: block;
+  margin: 0.4rem 0;
+}
+
+.stakeholder-note textarea {
+  width: 100%;
+}
+
+.stakeholder-note .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.note-box {
+  margin: 0.3rem 0 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--muted);
+  background: var(--frame);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.note-box p {
+  margin: 0.2rem 0;
+}
+
+.notice {
+  background: #e6f6f3;
+  border: 1px solid #9fd8cd;
+  border-radius: 6px;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.suggestions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.suggestion {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.suggestion label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.suggestion input {
+  width: auto;
+  margin-top: 0.2rem;
+}
+
+.suggestion.selected {
+  border-color: var(--accent);
+  background: #eef2fd;
+}
+
+.suggestion.state-answered,
+.suggestion.settled {
+  color: var(--muted);
+}
+
+.hypothesis h3,
+.closing-question h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0.6rem 0 0.3rem;
+}
+
+.suggestion.kind-hypothesis {
+  border-style: dashed;
+}
+
+/* CHG-016: a Clarify fallback sits indented under its question; the tip stays on one line. */
+.suggestion.fallback {
+  margin-left: 1.6rem;
+}
+
+.closing-question {
+  margin-top: 0.8rem;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* CHG-017: the line that leads Mission fallbacks, indented like them. */
+.fallback-lead {
+  list-style: none;
+  margin: 0.2rem 0 0.2rem 1.6rem;
+  font-size: 0.85rem;
+}
+
+.tip-icon {
+  font-style: normal;
+}
+
+.step-tip {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* CHG-045: what the framework recommends, under the title (the tree icon), and any departure. */
+.framework-line {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin: 0 0 0.5rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--ok);
+  background: #eef8ef;
+}
+.framework-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+.framework-app {
+  color: #8a5a00;
+}
+
+.suggestion.muted {
+  opacity: 0.55;
+}
+
+.tag {
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  background: var(--frame);
+  white-space: nowrap;
+  margin-left: 0.4rem;
+}
+
+.tag-asking {
+  background: var(--accent);
+  color: #fff;
+}
+
+.tag-answered {
+  background: #d7eedc;
+}
+
+.own-question,
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.8rem 0;
+}
+
+.youll-ask {
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+  padding: 0.6rem;
+}
+
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .session {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* CHG-003: card editing, flags */
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+button.icon {
+  border: none;
+  background: none;
+  padding: 0 0.2rem;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.card-icons {
+  display: flex;
+  gap: 0.1rem;
+  flex-shrink: 0;
+}
+
+button.icon:hover {
+  color: var(--accent);
+}
+
+.card.editing label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.card.flagged {
+  border-color: #e0a100;
+}
+
+.flag {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #8a5a00;
+}
+
+/* Deleting products and sessions */
+.list-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+button.danger {
+  color: var(--error);
+}
+
+button.danger:not(.link) {
+  border-color: var(--error);
+}
+
+/* CHG-004: spelling fixes */
+.hint.small {
+  font-size: 0.75rem;
+  margin-left: 0.4rem;
+}
+
+.spelling {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.spelling .original {
+  margin-top: 0.3rem;
+  padding: 0.3rem 0.5rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+.spelling .original p {
+  margin: 0.1rem 0;
+}
+
+/* CHG-013a: the OST below a target, kept visibly apart from what interviewees said */
+.ost-branch {
+  margin: 0.3rem 0 0.2rem 0.4rem;
+}
+.ost-branch.earlier {
+  color: var(--muted);
+}
+.ost-branch.earlier summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.node.ost-solution {
+  border-left: 3px solid #7c5cd6;
+}
+.node.ost-assumption {
+  border-left: 3px dotted #c26a1b;
+}
+.tag.tag-ost-solution {
+  background: #ece5fb;
+  color: #4b2fa3;
+}
+.tag.tag-ost-assumption {
+  background: #fbe9d7;
+  color: #7a3d06;
+}
+.tag.tag-chosen,
+.tag.tag-test-first {
+  background: #d7eedc;
+  color: #1a5c2c;
+}
+.tag.tag-earlier-target {
+  background: var(--frame);
+  color: var(--muted);
+}
+.ost-how {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.15rem 0 0;
+}
+
+/* CHG-013b: tests, learning cards and verdicts */
+.node.ost-test {
+  border-left: 3px solid #2a8a7a;
+}
+.tag.tag-ost-test {
+  background: #dcf3ef;
+  color: #0b5e52;
+}
+.tag.verdict-supported {
+  background: #d7eedc;
+  color: #1a5c2c;
+}
+.tag.verdict-refuted {
+  background: #fde2e1;
+  color: #8a1c17;
+}
+.tag.verdict-inconclusive {
+  background: var(--frame);
+}
+.test-assumption {
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0;
+}
+.test-assumption h2 {
+  font-size: 1.1rem;
+}
+.test-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin: 0.5rem 0;
+}
+.test-card .criterion,
+.ideas .criterion {
+  font-weight: 600;
+}
+.test-form label,
+.learning-form label {
+  display: block;
+  margin: 0.3rem 0;
+}
+.test-form textarea,
+.test-form input:not([type="number"]),
+.learning-form textarea,
+.compare textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.test-form input[type="number"],
+.learning-form input[type="number"] {
+  width: 5rem;
+}
+.learning-form {
+  border-top: 1px dashed var(--line);
+  margin-top: 0.5rem;
+  padding-top: 0.4rem;
+}
+.learning-form .met {
+  color: var(--ok);
+}
+.learning-form .not-met {
+  color: var(--error);
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.8rem;
+}
+.compare-column {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+.compare-line {
+  font-weight: 600;
+}
+.test-form label.inline,
+.learning-form label.inline {
+  display: inline-block;
+  margin-right: 0.6rem;
+}
+.tests-page select {
+  width: auto;
+}
+
+/* CHG-014: the intent document */
+.intent-section {
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+.intent-section h2 {
+  font-size: 1.1rem;
+}
+.intent-text {
+  white-space: pre-wrap;
+}
+.intent-section textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.facts-used {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+.export {
+  margin: 1rem 0;
+}
+
+/* CHG-015a: dropped solutions */
+.compare-column.dropped {
+  opacity: 0.6;
+}
+.to-tree label {
+  display: block;
+  margin: 0.3rem 0;
+}
+.to-tree input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* CHG-019: Change my pick, next to an answered option's label. */
+.suggestion .change-pick {
+  font-size: 0.8rem;
+  margin-left: 0.4rem;
+}
+
+.stakeholder-beliefs {
+  margin: 0.8rem 0;
+}
+
+.stakeholder-beliefs summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* CHG-027: a grammar suggestion, never applied by itself. */
+.grammar {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+div.grammar {
+  margin: 0.15rem 0 0.35rem;
+}
+
+.grammar em {
+  color: var(--text);
+  font-style: normal;
+  background: #fff3c4;
+  padding: 0 0.2rem;
+  border-radius: 3px;
+}
+
+/* Step 4: "No data on any of these". */
+.no-data {
+  margin: 0.6rem 0 0.2rem;
+}
+
+/* CHG-029: the product-sense steps: pain letters and the top pain. */
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+}
+.tag.tag-letter {
+  font-weight: 700;
+}
+.tag.tag-top {
+  background: #fde68a;
+  color: #78350f;
+  font-weight: 600;
+}
+.leading-warning {
+  cursor: help;
+  margin-right: 0.25rem;
+}
+.meta-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 1px solid var(--border, #d0d4da);
+  padding: 0.4rem 0.6rem;
+}
+/* CHG-033: Ecosystem and Segments: the model's pick, its runner-up and the criteria. */
+/* CHG-037: Segments and target as a matrix with labelled axes; it scrolls sideways in its box. */
+.matrix-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.segment-matrix {
+  border-collapse: separate;
+  border-spacing: 0.4rem;
+  font-size: 0.9rem;
+}
+.cut-sentence {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  margin: 0.2rem 0 0.4rem;
+}
+.segment-matrix .axis {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.segment-matrix .axis-row {
+  width: 1.6rem;
+}
+.segment-matrix .axis-row span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+.segment-matrix .segment-head {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  font-weight: 600;
+}
+.segment-matrix .segment-cell {
+  vertical-align: top;
+  min-width: 11rem;
+}
+.segment-matrix .segment-cell ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.segment-matrix .segment-cell .suggestion {
+  margin: 0;
+  height: 100%;
+}
+/* A cell reads: chips, the segment's name, then its one-line read (the mockup's order). */
+.segment-matrix .segment-cell label > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.segment-matrix .segment-cell .option-head {
+  display: contents;
+}
+.segment-matrix .segment-cell .tag-proposal {
+  display: none;
+}
+.segment-matrix .segment-cell .tag-model-pick,
+.segment-matrix .segment-cell .tag-runner-up {
+  align-self: flex-start;
+  order: 0;
+}
+.segment-matrix .segment-cell .option-text {
+  order: 1;
+}
+.segment-matrix .segment-cell .why {
+  order: 2;
+  font-size: 0.8rem;
+}
+.suggestion.model-pick {
+  border: 1.5px solid #7f77dd;
+}
+.tag.tag-model-pick {
+  background: #eeedfe;
+  color: #3c3489;
+  border: 1px solid #7f77dd;
+}
+.tag.tag-runner-up {
+  background: var(--frame);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.suggestion.with-pick {
+  flex-wrap: wrap;
+}
+.suggestion.with-pick > label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.criteria {
+  order: 3;
+  flex-basis: 100%;
+  margin: 0.15rem 0 0 1.6rem;
+  font-size: 0.85rem;
+}
+.criteria-lines {
+  margin: 0.3rem 0 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.criteria-lines div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.5rem;
+}
+.criteria-lines dt {
+  color: var(--muted);
+}
+.criteria-lines dd {
+  margin: 0;
+}
+
+/* CHG-030: Block C: the bar, the wall of post-its, the comparison and the MVP. */
+.block-c-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.badge.block-C {
+  background: #7c3aed;
+  color: #fff;
+}
+.block-c-step {
+  text-decoration: none;
+  color: var(--muted);
+}
+.block-c-step.done {
+  color: #1f7a3d;
+}
+.block-c-step.current {
+  font-weight: 700;
+  color: var(--accent);
+}
+.wall-board {
+  display: flex;
+  gap: 0.8rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.wall-column {
+  flex: 0 0 15rem;
+  min-width: 13rem;
+}
+.wall-column h2 {
+  font-size: 1rem;
+}
+.postit {
+  background: #fef9c3;
+  border: 1px solid #eab308;
+  border-radius: 4px;
+  padding: 0.4rem 0.5rem;
+  margin: 0 0 0.5rem;
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.08);
+}
+.postit-outcome {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+.postit-segment {
+  background: #e0e7ff;
+  border-color: #6366f1;
+}
+.postit.is-target {
+  outline: 3px solid var(--accent);
+}
+.postit .ratings {
+  margin: 0.2rem 0;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+}
+.postit-children {
+  margin-top: 0.4rem;
+  padding-left: 0.6rem;
+  border-left: 2px dashed #eab308;
+}
+.comparison {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+}
+.comparison th,
+.comparison td {
+  border: 1px solid var(--line);
+  padding: 0.35rem;
+  text-align: left;
+  vertical-align: top;
+}
+.tag.tag-suggested {
+  background: #e0f2fe;
+}
+.mvp-card,
+.mvp-items ul {
+  margin: 0.4rem 0;
+}
+.mvp-item {
+  margin-bottom: 0.3rem;
+}
+.closing-line textarea {
+  width: 100%;
+}
+tr.selected {
+  outline: 2px solid var(--accent);
+}
+.row-inline {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-left: 0.4rem;
+}
+.row-inline select,
+.row-inline button {
+  width: auto;
+}
+
+/* CHG-034: who the PM talks to in Block B of a session that started in Block A. */
+.user-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.user-person label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 16rem;
+  font-weight: 600;
+}
+.user-person .hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* CHG-039: the story interview: the four parts as chips, and the follow-ups. */
+.story-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.3rem 0;
+}
+.story-chip {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--panel);
+}
+.story-chip.covered {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: #eef8ef;
+}
+button.story-chip {
+  cursor: pointer;
+}
+.story-panel {
+  border-top: 1px dashed var(--line);
+  margin-top: 0.6rem;
+  padding-top: 0.4rem;
+}
+.story-panel h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.85rem;
+}
+.follow-ups {
+  margin: 0.2rem 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+/* CHG-040a: the trio's interview board. Every post-it in a row has the same fixed size; extra
+   post-its stack in their own cell, which grows taller on its own. Colours: stages blue, what the
+   user said yellow, opportunities red (a lighter, dashed red when left out). */
+.board-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+.board-chip {
+  border-radius: 6px;
+  padding: 0.1rem 0.5rem;
+  background: var(--frame);
+  color: var(--muted);
+}
+.board-chip.done {
+  background: #e3f1dc;
+  color: #27500a;
+}
+.board-chip.now {
+  background: #dbe5fb;
+  color: #1e3f9c;
+  font-weight: 600;
+}
+.board-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 0.4rem;
+}
+.board-grid {
+  display: grid;
+  gap: 6px;
+  align-items: start;
+  min-width: min-content;
+}
+.board-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 0.4rem;
+}
+.board-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.postit {
+  position: relative;
+  border-radius: 4px;
+  padding: 6px 6px 26px;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+  overflow: hidden;
+}
+.postit.stage {
+  background: #b5d4f4;
+  color: #042c53;
+  font-weight: 600;
+  height: 64px;
+}
+.postit.fact {
+  background: #fac775;
+  color: #412402;
+  height: 92px;
+}
+.postit.fact.not-said {
+  outline: 2px dashed #c27c0e;
+  outline-offset: -2px;
+}
+.postit.opp {
+  background: #f4c0d1;
+  color: #4b1528;
+  border: 1px solid #993556;
+  height: 158px;
+}
+.postit.opp.out {
+  background: #fbeaf0;
+  color: #7a4a5a;
+  border: 1px dashed #c9708f;
+}
+.postit.opp.top {
+  border-width: 3px;
+}
+/* CHG-047: the opportunity post-it grows with its text; its marks sit in a row at the bottom. */
+.postit.opp {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 158px;
+  padding-bottom: 6px;
+}
+.postit.opp .postit-marks {
+  position: static;
+  margin-top: auto;
+  padding-top: 4px;
+  max-width: none;
+}
+.model-pick-line {
+  margin: 0 0 6px;
+}
+.postit-marks {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  max-width: calc(100% - 8px);
+}
+.postit .chip {
+  font-size: 0.7rem;
+  padding: 0 0.4rem;
+}
+.postit-edit {
+  display: flex;
+  gap: 4px;
+}
+.postit-edit input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+}
+.postit .mini,
+.board-step .mini {
+  font-size: 0.7rem;
+  padding: 0 0.3rem;
+  line-height: 1.4;
+}
+.postit .mini.edit {
+  border: none;
+  background: transparent;
+  opacity: 0.6;
+}
+/* The post-it's controls (pencil, move, remove): as quiet as the pencil, together at the bottom. */
+.postit-marks .mini.edit {
+  font-size: 0.85rem;
+  min-width: 1.1em;
+}
+.postit .mini.edit:hover:not(:disabled) {
+  opacity: 1;
+}
+.postit .mini.edit:disabled {
+  opacity: 0.2;
+}
+.postit-marks select.mini.edit {
+  appearance: none;
+  -webkit-appearance: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+  padding: 0 0.2rem;
+}
+.opp-text {
+  display: block;
+}
+.opp-levels {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+}
+.opp-levels select {
+  font-size: 0.75rem;
+  padding: 0;
+}
+.solution-alert {
+  margin: 4px 0 0;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: #633806;
+  background: #faeeda;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.chip.warn {
+  background: #faeeda;
+  color: #633806;
+}
+.chip.pick {
+  background: #eeedfe;
+  color: #3c3489;
+  border: 1px solid #7f77dd;
+}
+.chip.top-chip {
+  background: #fde68a;
+  color: #78350f;
+}
+.kind-chip {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 0 5px;
+  font-size: 0.7rem;
+  border: 1px solid transparent;
+}
+select.kind-chip {
+  padding: 0 2px;
+}
+.k-need {
+  background: #cfe3fa;
+  color: #0c3d73;
+  border-color: #5b8fd0;
+}
+.k-pain {
+  background: #c62f4a;
+  color: #fff;
+  border-color: #8e1d33;
+}
+.k-desire {
+  background: #cdebd3;
+  color: #145a26;
+  border-color: #4f9e62;
+}
+.k-solution {
+  background: #faeeda;
+  color: #633806;
+  border-color: #c27c0e;
+}
+.k-pending {
+  background: #fff;
+  color: var(--muted);
+  border-color: var(--line);
+}
+.kind-unknown {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+}
+.add-postit {
+  border: 1px dashed #c9708f;
+  background: var(--white);
+  color: #993556;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  padding: 2px;
+  width: 100%;
+}
+.add-postit-form {
+  display: flex;
+  gap: 4px;
+}
+.add-postit-form input {
+  flex: 1;
+  min-width: 0;
+}
+.board-box {
+  background: #f4f5f7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+.board-box p {
+  margin: 4px 0 0;
+}
+.board-box .also label {
+  margin-right: 0.6rem;
+}
+
+/* CHG-040a: the person icon, on what the team wrote or changed; it reads on every background. */
+.person-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: #0f6e56;
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 0 0 2.5px #08392d;
+  vertical-align: middle;
+  cursor: help;
+}
+.opp-text {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+}
+.postit input[type="checkbox"] {
+  width: auto;
+  flex: none;
+  margin: 2px 0 0;
+}
+.postit-marks select.mini {
+  width: auto;
+  max-width: 3.5em;
+}
+.postit select,
+.board-box select {
+  width: auto;
+  padding: 0 2px;
+}
+.postit-edit input,
+.add-postit-form input {
+  padding: 0.15rem 0.3rem;
+}
+.board-box input[type="checkbox"] {
+  width: auto;
+  margin: 0 2px 0 0;
+}
+
+/* CHG-040b: the merge board, in two tabs. */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 0.6rem;
+}
+.tabs button {
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: var(--frame);
+  padding: 0.35rem 0.9rem;
+}
+.tabs button.on {
+  background: var(--panel);
+  font-weight: 600;
+  position: relative;
+  top: 1px;
+}
+.tab-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 0.7rem;
+}
+.lane-sep {
+  grid-column: 1 / -1;
+  border-top: 3px solid #8a8d93;
+  padding-top: 0.3rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+.chip.new-chip {
+  background: #e3f1dc;
+  color: #27500a;
+  font-size: 0.7rem;
+  padding: 0 0.4rem;
+}
+.postit .who {
+  opacity: 0.7;
+}
+.merged-title {
+  margin: 0 0 0.2rem;
+}
+.merge-changes {
+  margin-top: 0.8rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+.merge-changes summary {
+  cursor: pointer;
+}
+.merge-changes ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+.board-box input[aria-label="Why this one"] {
+  margin-top: 0.3rem;
+}
+
+/* CHG-041: the Moment row, the Target matrix and each tab's legend. */
+.moment-label {
+  font-weight: 600;
+  color: var(--text);
+}
+.moment-sum {
+  background: var(--panel);
+  border: 1px solid #b4b2a9;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.moment-sum.ticked {
+  outline: 2px solid #7f77dd;
+  outline-offset: 1px;
+}
+.moment-sum input[type="checkbox"],
+.factor-matrix input[type="checkbox"] {
+  width: auto;
+}
+.factor-matrix {
+  border-collapse: collapse;
+  min-width: 720px;
+  width: 100%;
+}
+.factor-matrix th {
+  text-align: left;
+  padding: 6px;
+  border-bottom: 1px solid #b4b2a9;
+  color: var(--muted);
+  font-weight: 600;
+}
+.factor-matrix td {
+  padding: 6px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  font-size: 0.8rem;
+}
+.factor-matrix tr.ticked td {
+  background: #f6f4ff;
+}
+.factor-matrix select {
+  width: auto;
+  padding: 0 2px;
+}
+.factor-hint {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.postit.opp.matrix-opp {
+  height: auto;
+  padding: 6px;
+}
+.legend {
+  margin-top: 0.8rem;
+  background: #f4f5f7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.8rem;
+}
+.legend-table {
+  margin-top: 0.3rem;
+  border-collapse: collapse;
+}
+.legend-table th {
+  text-align: left;
+  padding: 2px 12px 2px 0;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.legend-table td {
+  padding: 2px 0;
+  color: #4b4f55;
+}
+ul.evidence {
+  margin: 0.2rem 0 0.6rem;
+  padding-left: 1.2rem;
+}
+.board-box textarea {
+  margin-top: 0.3rem;
+}
+
+/* CHG-042a: C3 Options, the lever wall. */
+.goal-box {
+  background: #ece5fb;
+  border: 1px solid #b9a7ea;
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  margin: 0.4rem 0;
+}
+.board-box.hmw input {
+  width: 80%;
+  margin-right: 0.4rem;
+}
+.wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.wall-head h2 {
+  margin: 0;
+}
+.wall-actions {
+  margin-left: auto;
+}
+.lever-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 0.4rem;
+}
+@media (max-width: 800px) {
+  .lever-wall {
+    grid-template-columns: 1fr;
+  }
+}
+.lever-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lever-title {
+  margin: 0;
+}
+.idea-postit {
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  border: 1px solid transparent;
+}
+.idea-postit.by-team {
+  background: #cfe8c4;
+  border-color: #8cbf7a;
+}
+.idea-postit.by-explorer {
+  background: #ddd6fb;
+  border-color: #a99ae6;
+}
+.idea-postit.by-interview {
+  background: #fac775;
+  border-color: #d9a446;
+}
+.idea-postit.chosen {
+  outline: 2px solid #2f5bd3;
+  outline-offset: 1px;
+}
+.idea-postit input[type="checkbox"] {
+  width: auto;
+}
+.idea-postit .answers {
+  font-size: 0.75rem;
+  color: #4b4f55;
+  margin-top: 2px;
+}
+.postit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+}
+.postit-row select {
+  width: auto;
+  padding: 0 2px;
+  font-size: 0.75rem;
+}
+.unplaced {
+  background: #fff8ec;
+  border: 1px dashed #d9a446;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.4rem;
+}
+.unplaced-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.3rem;
+}
+.unplaced-list .idea-postit {
+  max-width: 280px;
+}
+.add-idea-form select,
+.add-idea-form input {
+  width: 100%;
+}
+a.button.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* CHG-042b: the critic's flags and the independence line. */
+.idea-postit .critic-flag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+}
+.chip.ok {
+  background: #e3f1dc;
+  color: #27500a;
+}
+p.chip.independence {
+  display: block;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  margin-top: 0.5rem;
+}
+
+/* CHG-043: C4 Assumptions and experiments. */
+.stripe {
+  border-left: 5px solid #888;
+  padding-left: 6px;
+  display: inline-block;
+}
+.c4-table td {
+  vertical-align: top;
+  min-width: 180px;
+}
+.cell-list {
+  margin: 0 0 4px;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+}
+.c4-legend-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 0.4rem 0;
+}
+.c4-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+@media (max-width: 800px) {
+  .c4-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+.c4-quadrant {
+  border: 1px solid var(--border, #d0d4da);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 90px;
+}
+.c4-quadrant.test-first {
+  background: #fdecea;
+  border-color: #e08a80;
+}
+.c4-card {
+  background: #fff;
+  border: 1px solid var(--border, #d0d4da);
+  border-left: 6px solid #888;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  max-width: 340px;
+}
+.c4-card input[type="checkbox"] {
+  width: auto;
+}
+.experiments-table td {
+  vertical-align: top;
+}
+.experiments-table textarea {
+  width: 100%;
+  min-width: 140px;
+  font-size: 0.85rem;
+}
+.experiments-table input[type="radio"] {
+  width: auto;
+}
+.rating-line {
+  white-space: nowrap;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+/* CHG-046: C5, the intent.md editor. */
+.warn-line {
+  background: #fff4e0;
+  color: #9a5b00;
+  border: 1px solid #f0c27a;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.intent-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0.6rem 0 0.4rem;
+}
+.intent-tools .spacer {
+  flex: 1;
+}
+.md-editor {
+  width: 100%;
+  min-height: 70vh;
+  font: 13px/1.5 ui-monospace, Consolas, monospace;
+  padding: 10px 12px;
+}
+.md-preview {
+  background: #fff;
+  border: 1px solid var(--border, #d0d4da);
+  border-radius: 8px;
+  padding: 4px 18px 14px;
+  min-height: 70vh;
+  overflow-wrap: anywhere;
+}
+.md-preview h2 {
+  font-size: 1.05rem;
+  border-bottom: 1px solid var(--border, #d0d4da);
+  padding-bottom: 3px;
+}
+.md-preview blockquote {
+  margin: 4px 0;
+  padding: 2px 10px;
+  border-left: 3px solid var(--border, #d0d4da);
+  color: #5b616b;
+}
+.md-version {
+  white-space: pre-wrap;
+  font-size: 12px;
+  max-height: 300px;
+  overflow: auto;
+  background: #f6f7f9;
+  padding: 8px;
+}
+.md-front-matter {
+  margin: 12px 0 4px;
+  font-size: 0.8rem;
+  border-collapse: collapse;
+}
+.md-front-matter th,
+.md-front-matter td {
+  text-align: left;
+  padding: 2px 10px 2px 0;
+  color: #5b616b;
+}
+.md-front-matter th {
+  font-weight: 600;
+}
+
+/* CHG-048: a modal popup; the page behind cannot be used until the PM chooses. */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.modal {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  margin: 0;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Testing 2026-11-14: the merge board never scrolls sideways; it uses a wider page and its columns share the width. */
+.page.merge-board {
+  max-width: 1200px;
+}
+.merge-board .board-scroll {
+  overflow-x: hidden;
+}
+.merge-board .board-grid {
+  min-width: 0;
+}
+.merge-board .postit {
+  height: auto;
+  min-height: 64px;
+  overflow-wrap: anywhere;
+}
+.merge-board table {
+  max-width: 100%;
+}
+
+/* CHG-049: the product bar: fixed under the top bar, wraps on a narrow screen. */
+.product-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+}
+.product-bar-name {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  margin-right: 0.4rem;
+}
+.block-c-step.blocked {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* CHG-049: a fieldset that only groups (and disables, when read-only); it adds no frame. */
+.read-only-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* CHG-050: the current decision of C2 or C4 with its "Go back to this step". */
+.go-back-line {
+  margin: 1rem 0;
+}
+
+/* CHG-052: the model's pick, once, above the ideas. */
+.pick-line {
+  margin: 0.75rem 0;
+}
+
+/* Owner 2026-11-17: C3's three solutions as a short list; each opens its own page. */
+.solutions-list li {
+  margin: 0.4rem 0;
+}
+
+/* CHG-053: C4's table: the trio's assumptions green, the model's suggestion dashed. */
+.c4-table .cell-list.mine li {
+  background: #e3f4e1;
+  color: #2a6b22;
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin-bottom: 3px;
+  list-style: none;
+}
+.c4-table .cell-list.mine {
+  padding: 0;
+  margin: 0 0 3px;
+}
+.c4-table .suggested-cell {
+  border: 1px dashed #999;
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin-bottom: 3px;
+  color: #555;
+  font-weight: 400;
+}
+.c4-table th .premortem {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.c4-table th .riskiest {
+  margin-top: 6px;
+}

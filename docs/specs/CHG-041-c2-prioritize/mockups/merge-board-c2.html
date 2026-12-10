@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-041 mockup: the merge board with the moment and the target</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>
+.g{display:grid;grid-template-columns:62px repeat(5,minmax(112px,1fr));gap:5px;align-items:start;min-width:680px}
+.g4{display:grid;grid-template-columns:62px repeat(4,minmax(128px,1fr));gap:5px;align-items:start;min-width:610px}
+.sep{border-top:3px solid #6a6f76;margin:10px 0 4px;padding-top:4px;font-weight:600;font-size:13px}
+.newc{background:#fff;color:#185fa5;border-radius:4px;padding:0 4px;font-size:10px;font-weight:400}
+</style><style>
+.out{background:#fbeaf0;color:#7a4a5a;border:1px dashed #c9708f;border-radius:4px;padding:6px;height:66px;box-sizing:border-box;overflow:hidden}
+.g5{display:grid;grid-template-columns:70px repeat(5,minmax(130px,1fr));gap:6px;align-items:start;min-width:760px}
+.big .stage{font-size:14px}.big .fact{height:auto;min-height:40px;font-size:13px}.big .pain{height:auto;min-height:92px;font-size:13px}
+.newc{background:#e3f1dc;color:#27500a;border-radius:6px;padding:0 5px;font-size:10px;font-weight:400}
+.changes td{font-size:12.5px}.changes .k{color:#6a6f76}
+</style><style>
+.sum{background:#fff;border:1px solid #b4b2a9;border-radius:6px;padding:6px;font-size:11.5px;line-height:1.5}
+.sum.pickout{outline:2px solid #7f77dd;outline-offset:1px}
+.legend{background:#f4f5f7;border:1px solid #dcdde0;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:12px}
+table.lg{width:auto;margin-top:4px;min-width:0}table.lg th{padding:3px 10px 3px 0;border:none;color:#1f2328;white-space:nowrap;vertical-align:top}table.lg td{padding:3px 0;border:none;color:#4b4f55}
+table.mx td{font-size:12px;vertical-align:top}
+</style></head><body>
+<h1>CHG-041 · The merge board: moment, then target</h1>
+<p class="sub">Three tabs. By interview: each interview as it was. Merged board: no checks on the opportunities; the Moment row under each stage, one moment ticked. Target: the ticked moment's opportunities on the four factors; the one ticked is the target. What the merge changed sits in the Merged board tab. Each tab has its own fixed legend. Finish sits under the tabs.</p>
+<style>
+.tabs{display:flex;gap:4px;border-bottom:1px solid #b4b2a9;margin-top:10px}
+.tabs button{border:1px solid #b4b2a9;border-bottom:none;border-radius:8px 8px 0 0;background:#eceef1;padding:6px 14px;font-size:13px}
+.tabs button.on{background:#fff;font-weight:600;position:relative;top:1px}
+.tabpane{display:none}.tabpane.on{display:block}
+</style><div class="tabs" role="tablist"><button class="on" role="tab" onclick="show(0)">By interview</button><button role="tab" onclick="show(1)">Merged board</button><button role="tab" onclick="show(2)">Target</button></div>
+<div class="tabpane on">
+<div class="panel">
+<p class="small muted" style="margin:0 0 8px">Updated journey on top; one lane per user, separated by a thick line; left-out opportunities in a lighter, dashed red, stacked under the kept pain of the same stage ("2×" = dropped in two interviews). Discards show only in this view.</p>
+<div class="g">
+<div class="lbl">Stage</div>
+<div class="stage">0. Plan meals <span class="newc">new</span></div><div class="stage">1. Shop for the week</div><div class="stage">2. Put food away</div><div class="stage">3. Decide dinner</div><div class="stage">4. Clear the fridge</div>
+</div>
+<div class="sep">Ana <span class="muted" style="font-weight:400">· mum of two, works full time</span></div>
+<div class="g">
+<div class="lbl">Said</div><div></div>
+<div class="fact">"I buy what the list says on Sunday"</div><div class="fact">"New things go at the front"</div><div class="fact">"I see nothing quick"</div><div class="fact">"Two yoghurts gone off"</div>
+<div class="lbl">Pain</div><div></div><div></div>
+<div class="pain">A · Older food hidden at the back<div class="small">Weekly · Medium</div></div>
+<div class="pain top">B · Can't see what could make a meal<div class="small">Most days · High <span class="chip topc">★ top</span></div></div>
+<div class="out">Feels guilty about waste <span class="chip rep">2×</span></div>
+</div>
+<div class="sep">Ben <span class="muted" style="font-weight:400">· lives with two flatmates</span></div>
+<div class="g">
+<div class="lbl">Said</div><div></div>
+<div class="fact">"I grab food on the way home" <span class="small who">(his "Grab food after work" → Shop)</span></div><div></div><div class="fact">"Nothing goes together"</div><div class="fact">"I bin what smells"</div>
+<div class="lbl">Pain</div><div></div>
+<div class="pain">A · Buys the same thing twice<div class="small">Weekly · Low</div></div><div></div>
+<div class="pain top">B · Can't see what could make a meal<div class="small">Most days · High <span class="chip topc">★ top</span></div></div>
+<div class="col"><div class="pain">C · Only notices when too late<div class="small">Weekly · Medium</div></div><div class="out">Feels guilty about waste <span class="chip rep">2×</span></div></div>
+</div>
+<div class="sep">Carla <span class="muted" style="font-weight:400">· cooks for a family of five</span></div>
+<div class="g">
+<div class="lbl">Said</div>
+<div class="fact">"I plan three dinners, then plans change"</div><div class="fact">"Big shop on Saturday"</div><div class="fact">"Leftovers go in boxes at the back"</div><div></div><div class="fact">"I find the boxes a week later"</div>
+<div class="lbl">Pain</div>
+<div class="pain">A · Plans don't survive the week<div class="small">Weekly · Low</div></div>
+<div class="out">Shopping takes too long</div>
+<div class="pain">B · Older food hidden at the back<div class="small">Weekly · Medium</div></div><div></div>
+<div class="pain top">C · Only notices when too late<div class="small">Weekly · High <span class="chip topc">★ top</span></div></div>
+</div>
+<p class="small muted">The merge aligns stages named differently as a proposal the PM confirms. Every post-it has the same fixed size; a stacked one adds height to its own cell only.</p>
+</div>
+
+<div class="legend"><b>What you see here</b><table class="lg"><tr><th>Said</th><td>What each user said in that stage, in their words.</td></tr><tr><th>Opps</th><td>The opportunities the trio ticked on that interview's board.</td></tr><tr><th>★ top</th><td>The one the trio chose as top in that interview.</td></tr><tr><th>Left out</th><td>Heard but not kept by the trio; "2×" when two interviews left it out.</td></tr><tr><th>New</th><td>A stage only the interview being merged has.</td></tr></table></div></div>
+<div class="tabpane"><div class="panel"><p style="margin:0 0 2px;font-weight:600">Shared households who improvise · 3 interviews</p>
+<p class="muted" style="margin:0 0 10px">Outcome: less food wasted at home · Ana, Ben, Carla (merging now)</p>
+<div class="g5 big">
+<div class="lbl">Stage</div>
+<div class="stage">Plan meals <span class="newc">new</span></div><div class="stage">Shop for the week</div><div class="stage">Put food away</div><div class="stage">Decide dinner</div><div class="stage">Clear the fridge</div>
+<div class="lbl">They said</div>
+<div class="fact">Plans change <span class="who">— Carla</span></div>
+<div class="fact">Buys from a list <span class="who">— Ana</span></div>
+<div class="fact">New at the front <span class="who">— Ana, Carla</span></div>
+<div class="fact">Sees nothing quick <span class="who">— Ana, Ben</span></div>
+<div class="fact">Throws food out <span class="who">— all 3</span></div>
+<div class="lbl">Opps</div>
+<div class="pain">Plans don't survive the week<div class="small">1 of 3 users · Weekly · Low</div></div>
+<div class="col"><div class="pain">Buys the same thing twice<div class="small">1 of 3 users · Weekly · Low</div></div><div class="out">Shopping takes too long<div class="small">left out by 1 of 3</div></div></div>
+<div class="pain">Older food hidden at the back<div class="small">2 of 3 users · Weekly · Medium</div></div>
+<div class="col"><div class="pain">Can't see what could make a meal<div class="small">2 of 3 users · top for 2 · Most days · High</div></div><div class="pain">Cooking takes too long after work<div class="small">1 of 3 users · Most days · Medium</div></div></div>
+<div class="col"><div class="pain">Only notices when too late<div class="small">2 of 3 users · top for 1 · Weekly · Medium</div></div><div class="out">Feels guilty about waste<div class="small">left out by 2 of 3</div></div></div>
+<div class="lbl" style="font-weight:600;color:#1f2328">Moment</div>
+<div class="sum"><label><input type="checkbox"> <b>Plan meals</b></label><br>1 opportunity<br>Users with one here: <b>1 of 3</b><br>Top for: <b>0</b><br>Worst severity: <b>Low</b></div>
+<div class="sum"><label><input type="checkbox"> <b>Shop for the week</b></label><br>1 opportunity<br>Users with one here: <b>1 of 3</b><br>Top for: <b>0</b><br>Worst severity: <b>Low</b></div>
+<div class="sum"><label><input type="checkbox"> <b>Put food away</b></label><br>1 opportunity<br>Users with one here: <b>2 of 3</b><br>Top for: <b>0</b><br>Worst severity: <b>Medium</b></div>
+<div class="sum pickout"><label><input type="checkbox" checked> <b>Decide dinner</b></label><br>2 opportunities<br>Users with one here: <b>3 of 3</b><br>Top for: <b>2</b><br>Worst severity: <b>High</b><br><span class="chip pick">Model's pick</span> <span class="why">Why?</span></div>
+<div class="sum"><label><input type="checkbox"> <b>Clear the fridge</b></label><br>1 opportunity<br>Users with one here: <b>2 of 3</b><br>Top for: <b>1</b><br>Worst severity: <b>Medium</b></div>
+</div>
+<p class="small muted">No checks on the opportunities here. Tick the moment to work on: only one. The model's pick comes ticked; tick another if it does not fit. Its opportunities are compared in the "Target" tab. Left-out opportunities travel but are never counted in a moment.</p>
+<div class="box" style="margin-top:8px;border-color:#7f77dd"><b>Why the model picks</b> <span class="chip pick">Model's pick</span> <b>Decide dinner</b> — every user has an opportunity there, two chose one of them first, and it hurts most. <span class="muted">Could be wrong if: the waste at the weekly clear-out costs families more than dinners do.</span></div><h3 style="font-size:14px;margin:12px 0 4px">What the merge changed</h3><div class="box" style="background:#fff"><details><summary><b>6 changes</b> <span class="small muted">· stages joined, opportunities joined, a new stage (open to see them)</span></summary>
+<p class="small muted" style="margin:6px 0">What the merge did to fit Carla's board with the others. Where two are joined, the one already on the board keeps its words. Undoing a change comes later (CHG-040b keeps it simple).</p>
+<table class="changes">
+<tr><th>Change</th></tr>
+<tr><td><b>Stage</b> · Ben's "Grab food after work" joins <b>1. Shop for the week</b></td></tr>
+<tr><td><b>Stage</b> · Carla's "Plan meals" is a <b>new stage</b> (nobody else had it)</td></tr>
+<tr><td><b>Opportunity</b> · Carla's "Leftovers get lost at the back" is the same as Ana's "Older food hidden at the back"</td></tr>
+<tr><td><b>Opportunity</b> · Carla's "Only notices when too late" is the same as Ben's</td></tr>
+<tr><td><b>Left out</b> · Carla's left-out "Feels bad throwing food away" is the same as "Feels guilty about waste" (left out by Ana and Ben)</td></tr>
+<tr><td><b>Said</b> · Carla's "New things at the front" is the same as Ana's "New at the front"</td></tr>
+</table>
+</details></div><div class="legend"><b>What you see here</b><table class="lg"><tr><th>Users</th><td>How many of the segment's interviews told it: "2 of 3 users".</td></tr><tr><th>Top for</th><td>In how many interviews the trio chose it as the ★ top.</td></tr><tr><th>Frequency</th><td>How often it happens: Daily, Most days, Weekly, Monthly, Rarely.</td></tr><tr><th>Severity</th><td>How badly it blocks what they were doing, how poorly today's ways solve it, and what it costs them emotionally: High, Medium, Low. Each interview gives its own; the post-it shows the one most users gave.</td></tr><tr><th>Left out</th><td>The trio heard it but did not keep it: "left out by 2 of 3".</td></tr><tr><th>Moment</th><td>The stage as a whole: its opportunities, the users with at least one there, how many chose one of them as top, and its worst severity. Tick one to compare its opportunities in the Target tab.</td></tr><tr><th>Worst severity</th><td>The highest severity among the moment's opportunities (one High is enough for the moment to be High).</td></tr></table></div></div></div>
+<div class="tabpane"><div class="panel"><p class="muted" style="margin:0 0 8px">Inside <b>Decide dinner</b> (the moment ticked on the Merged board): its opportunities, compared only with each other. Tick one: it is the target, the only one. The model's pick comes ticked. "?" = no data in the tree.</p>
+<table class="mx" style="min-width:720px">
+<thead><tr><th style="width:28px"></th><th style="width:22%">Opportunity</th><th>Size</th><th>Customer</th><th>Market</th><th>Company</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" checked aria-label="Target"></td><td><div class="pain" style="height:auto">Can't see what could make a meal</div><span class="chip pick">Model's pick</span> <span class="why">Why?</span></td>
+<td class="muted"><select><option>High</option><option>Medium</option><option>Low</option></select><div style="margin-top:4px">2 of 3 users · top for 2 · most days</div></td>
+<td class="muted"><select><option>High</option></select><div style="margin-top:4px">Severity: High — Ana · High — Ben<br>"I see nothing quick" — Ana</div></td>
+<td class="muted"><select><option>Medium</option></select><div style="margin-top:4px">What they use today: a takeaway — Ana</div></td>
+<td class="muted"><select><option>High</option></select><div style="margin-top:4px">Product goal: less food wasted at home</div></td></tr>
+<tr><td><input type="checkbox" aria-label="Target"></td><td><div class="pain" style="height:auto">Cooking takes too long after work</div></td>
+<td class="muted"><select><option>Low</option></select><div style="margin-top:4px">1 of 3 users · most days</div></td>
+<td class="muted"><select><option>Medium</option></select><div style="margin-top:4px">Severity: Medium — Ana<br>"I'm too tired to cook" — Ana</div></td>
+<td class="muted"><select><option>?</option></select><div style="margin-top:4px">What they use today: ?</div></td>
+<td class="muted"><select><option>Low</option></select><div style="margin-top:4px">Product goal: less waste, indirectly</div></td></tr>
+</tbody></table>
+<div class="box" style="margin-top:12px">
+<p style="margin:0 0 8px;font-weight:600">The target: Can't see what could make a meal</p>
+<p class="muted" style="margin:0 0 4px">Evidence: what users said (2 of 3 users)</p>
+<ul style="margin:0 0 10px;padding-left:18px;line-height:1.7"><li>"I see nothing quick, so I order a takeaway." <span class="muted">— Ana</span></li><li>"Nothing in there goes together." <span class="muted">— Ben</span></li></ul>
+<div class="muted">Why the trio chose it <span class="small">(the model's why while its pick is ticked; rewrite it if you need)</span></div>
+<textarea rows="2" style="width:100%;box-sizing:border-box;font:inherit">Two of three users chose it first and meet it most days; it moves the product goal most.</textarea>
+</div><div class="legend"><b>What you see here</b><table class="lg"><tr><th>Top for</th><td>In how many interviews the trio chose it as the ★ top.</td></tr><tr><th>Severity</th><td>How badly it blocks what they were doing, how poorly today's ways solve it, and what it costs them emotionally: High, Medium, Low. Shown per user ("High — Ana · Medium — Ben"), never combined.</td></tr><tr><th>Size</th><td>How many it touches: users, top for, how often.</td></tr><tr><th>Customer</th><td>How much it matters to each user: their severity and what they said.</td></tr><tr><th>Market</th><td>What they use today instead.</td></tr><tr><th>Company</th><td>How it fits the product goal, the guardrails and why us.</td></tr></table><p class="small muted" style="margin:4px 0 0">Size, Customer, Market and Company are Teresa Torres' four factors. Mark each High, Medium or Low; there is no score.</p></div></div></div>
+<script>function show(n){document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===n));document.querySelectorAll('.tabpane').forEach((p,i)=>p.classList.toggle('on',i===n));}</script>
+
+<div class="panel">
+
+
+<div style="text-align:right;margin-top:10px"><span class="small muted">Target: "Can't see what could make a meal"</span> <button class="primary">Finish merge → find solutions</button></div>
+</div>
+</body></html>

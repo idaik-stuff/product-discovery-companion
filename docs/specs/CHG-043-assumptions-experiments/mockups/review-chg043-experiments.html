@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-043 mockup: experiments and choosing one solution</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>.op{border-left:6px solid;padding-left:6px;font-weight:600}</style></head>
+<body>
+<h1>CHG-043 · Experiments, then one solution goes forward</h1>
+<p class="sub">After choosing the critical assumptions in the matrix. Then C5 drafts the MVP of the chosen solution.</p>
+<div class="panel">
+<div class="bar"><span class="done">✓ C4 Assumptions</span><span class="now">Experiments</span><span>C5 MVP</span></div>
+<p style="margin:0 0 2px;font-size:14px;font-weight:600">Quick experiments for the critical assumptions</p>
+<p class="muted" style="margin:0 0 10px">No code, 48–72 hours, on real behaviour. When they're done, choose the one solution that goes forward.</p>
+<table style="min-width:720px">
+<thead><tr><th style="width:30px"></th><th style="width:14%">Option</th><th style="width:22%">Critical assumption</th><th style="width:34%">Quick experiment (no code)</th><th>Success if…</th></tr></thead>
+<tbody>
+<tr><td><input type="radio" name="sol" aria-label="Choose Fridge cam"></td><td><div class="op" style="border-left-color:#0f6e56">Fridge cam</div></td>
+<td>Is seeing what's inside enough for her to decide dinner, with no recipes?</td>
+<td>Ask 10 users to look at a photo of their own fridge, taken in the morning, when they get home tired at 8 pm. <span class="chip sug">suggested · edit</span></td>
+<td>At least <b>6 of 10</b> decide what to cook straight away, without ordering.</td></tr>
+<tr><td><input type="radio" name="sol" aria-label="Choose Snap and cook"></td><td><div class="op" style="border-left-color:#993c1d">Snap &amp; cook</div></td>
+<td>Will she take a photo of the fridge when she gets home tired?</td>
+<td>Ask 10 users to send a photo of their fridge by message on 3 evenings in a row, in exchange for 3 quick recipes written by hand by the team.</td>
+<td>At least <b>7 of 10</b> send the photo on their own on 2 of the 3 days.</td></tr>
+<tr><td><input type="radio" name="sol" aria-label="Choose Grocery list"></td><td><div class="op" style="border-left-color:#534ab7">Grocery list</div></td>
+<td>Will she go through her leftovers every Sunday and remember what to cook during the week?</td>
+<td>Message 10 users on Sunday asking for 3 leftover ingredients, and send back a shopping list with 3 planned dinners for the week. <span class="chip sug">suggested · edit</span></td>
+<td>At least <b>6 of 10</b> send their leftovers on Sunday and cook 2 of the dinners by Wednesday.</td></tr>
+</tbody></table>
+<div style="text-align:right;margin-top:10px"><button class="primary">Go forward with this solution →</button></div>
+<p class="small muted">One row per ticked assumption (at most 2 per solution; one shown per solution here). The model drafts the experiment and the criterion; the trio edits them. No status or result column (owner: keep it simple). Open: is the chosen solution the MVP directly, or is there an impact/effort comparison first?</p>
+</div>
+
+<h2>C5 · MVP draft of the chosen solution (as today, CHG-030)</h2>
+<div class="panel">
+<div class="box">
+<p style="margin:0 0 6px;font-weight:600">MVP · Snap &amp; cook <span class="chip sug">suggested until edited</span></p>
+<table><tbody>
+<tr><td class="muted" style="width:130px">Core features</td><td>Photo of a shelf · 3 meals from what's there · short steps</td></tr>
+<tr><td class="muted">Left out of v1</td><td>Shopping list · saving favourites</td></tr>
+<tr><td class="muted">Risks</td><td>Wrong food recognised → let her fix it in one tap</td></tr>
+</tbody></table>
+<p style="margin:8px 0 0">"We'll know it works when shared households who improvise cook what they have instead of ordering a takeaway."</p>
+</div>
+</div>
+</body></html>

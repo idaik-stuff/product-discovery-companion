@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-044 mockup: Clarify in two rounds</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; }
+  h1 { font-size: 18px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; }
+  .panel h2 { font-size: 13px; margin: 0 0 8px; }
+  h3 { font-size: 12px; margin: 12px 0 6px; color: #3c3489; text-transform: uppercase; letter-spacing: .03em; }
+  .say { background: #eef3fd; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-bottom: 8px; }
+  .opt { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 8px; display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; align-items: flex-start; }
+  .opt.fallback { margin-left: 24px; }
+  .opt.answered { border-color: #3a8a4a; background: #eef8ef; }
+  .opt.unused { opacity: .5; }
+  .chip { border-radius: 6px; padding: 0 6px; font-size: 11px; border: 1px solid #b4b2a9; color: #6a6f76; background: #fff; white-space: nowrap; }
+  .chip.done { border-color: #3a8a4a; color: #2a6a35; }
+  .chip.new { border-color: #7f77dd; color: #3c3489; background: #eeedfe; }
+  .why { color: #6a6f76; font-size: 12px; display: block; }
+  .card { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-bottom: 6px; }
+  .muted { color: #6a6f76; }
+  .note { font-size: 12px; color: #6a6f76; margin-top: 8px; }
+  .closing { border-top: 1px dashed #dcdde0; margin-top: 12px; padding-top: 4px; }
+</style>
+</head>
+<body>
+<h1>CHG-044 · Step 0, Clarify the request, in two rounds</h1>
+<div class="grid">
+  <div class="panel">
+    <h2>A · Step 0 opens: round 1</h2>
+    <div class="say">"Design a fridge" can mean different things. What we build depends most on what the fridge is.</div>
+    <h3>Round 1: pick one to ask</h3>
+    <div class="opt"><input type="checkbox" aria-label="Tick"><div>Do you mean the fridge appliance itself, a smart layer on top of any fridge, or both?</div></div>
+    <div class="opt fallback"><input type="checkbox" aria-label="Tick"><div><span class="chip">if no answer</span> I'm assuming the appliance itself.<span class="why">"Design a fridge" points to the product itself.</span></div></div>
+    <div class="opt"><input type="checkbox" aria-label="Tick"><div>Is this a new Google product, or something added to the Google Home people already have?</div></div>
+    <div class="opt fallback"><input type="checkbox" aria-label="Tick"><div><span class="chip">if no answer</span> I'm assuming a new product that works with Google Home.<span class="why">Its value comes from what is already in the home.</span></div></div>
+    <div class="closing">
+      <h3>To close</h3>
+      <div class="opt"><input type="checkbox" aria-label="Tick"><div>What do you need on the table to call this done: a business case, a prototype, or a clear recommendation?</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>B · After the first answer: round 2</h2>
+    <h3>Round 1</h3>
+    <div class="opt answered"><input type="checkbox" checked disabled aria-label="Answered"><div>Do you mean the fridge appliance itself, a smart layer on top of any fridge, or both? <span class="chip done">answered</span></div></div>
+    <div class="opt unused"><input type="checkbox" disabled aria-label="Not used"><div>Is this a new Google product, or something added to the Google Home people already have? <span class="chip">not used</span></div></div>
+    <h3>Round 2: with what they just said <span class="chip new">new</span> <span class="chip">ask one or both</span></h3>
+    <div class="opt"><input type="checkbox" aria-label="Tick"><div>Since it's the appliance: would Google build it, or put its software inside a partner's fridge?</div></div>
+    <div class="opt fallback"><input type="checkbox" aria-label="Tick"><div><span class="chip">if no answer</span> I'm assuming a partner builds it and Google brings the software.<span class="why">That is how Google usually enters appliances.</span></div></div>
+    <div class="opt"><input type="checkbox" aria-label="Tick"><div>Should the appliance work only with Google Home, or with any phone and assistant people have?</div></div>
+    <div class="opt fallback"><input type="checkbox" aria-label="Tick"><div><span class="chip">if no answer</span> I'm assuming it works best with Google Home but does not need it.<span class="why">An appliance that needs one ecosystem sells to fewer homes.</span></div></div>
+    <div class="closing">
+      <h3>To close</h3>
+      <div class="opt"><input type="checkbox" aria-label="Tick"><div>What do you need on the table to call this done: a business case, a prototype, or a clear recommendation?</div></div>
+    </div>
+    <p class="note">Round 1 does not change. Round 2 is generated once, when the first step 0 card is added. Its two questions are independent: use one, both, or none and go on.</p>
+  </div>
+
+  <div class="panel">
+    <h2>C · Session tree, step 0</h2>
+    <div class="card"><span class="muted">Asked: Do you mean the fridge appliance itself, a smart layer on top of any fridge, or both?</span><div>The appliance</div></div>
+    <div class="card"><span class="muted">Asked: Since it's the appliance: would Google build it, or put its software inside a partner's fridge?</span><div>A partner builds it</div></div>
+    <p class="note">Only what was asked and answered reaches the tree. Unused candidates never do.</p>
+  </div>
+</div>
+</body>
+</html>

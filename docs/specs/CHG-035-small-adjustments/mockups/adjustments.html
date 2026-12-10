@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-035 mockup: card icons and step 6</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; }
+  h1 { font-size: 18px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; }
+  .panel h2 { font-size: 13px; margin: 0 0 8px; }
+  .card { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-bottom: 6px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; }
+  .muted { color: #6a6f76; }
+  .icon { color: #6a6f76; cursor: pointer; font-size: 15px; }
+  .note { font-size: 12px; color: #6a6f76; margin-top: 8px; }
+  .opt { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 8px; display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+  .opt.pick { border: 1.5px solid #7f77dd; }
+  .chip { border-radius: 6px; padding: 0 6px; font-size: 11px; }
+  .chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+  .chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+  .why { color: #2f5bd3; font-size: 12px; }
+  dl { display: grid; grid-template-columns: 130px 1fr; gap: 2px 10px; font-size: 12px; margin: 6px 0 0; }
+  dt { color: #6a6f76; }
+  dd { margin: 0; }
+</style>
+</head>
+<body>
+<h1>CHG-035 · Card icons, "Agreed" without a spelling check, no pick box</h1>
+<div class="grid">
+  <div class="panel">
+    <h2>Session tree · step 0 (current step)</h2>
+    <div class="card"><div class="row"><span class="muted">Asked: Do you mean the appliance itself, a smart layer on top of any fridge, or both?</span><span><span class="icon" title="Edit card" aria-label="Edit card">✎</span> <span class="icon" title="Remove card" aria-label="Remove card">🗑</span></span></div><div>The appliance</div></div>
+    <div class="card"><div class="row"><span class="muted">Proposed: I'm assuming Google supplies the software and a partner builds the fridge.</span><span><span class="icon" title="Edit card" aria-label="Edit card">✎</span> <span class="icon" title="Remove card" aria-label="Remove card">🗑</span></span></div><div>Agreed <span class="muted" style="font-size:11px">· not sent for spelling</span></div></div>
+    <div class="card"><div class="row"><span class="muted">Said: It has to work with the fridges people already own.</span><span><span class="icon" title="Edit card" aria-label="Edit card">✎</span> <span class="icon" title="Remove card" aria-label="Remove card">🗑</span></span></div><div>Yes, at first</div></div>
+    <h2 style="margin-top:12px">Earlier step</h2>
+    <div class="card"><div class="row"><span class="muted">Asked: What is the mission, in your own words?</span><span class="icon" title="Edit card" aria-label="Edit card">✎</span></div><div>Making the home smarter</div></div>
+    <p class="note">The bin shows only on cards of the current step. It removes the card; a card made from an option also unticks it.</p>
+  </div>
+  <div class="panel">
+    <h2>Step 6 · Ecosystem (no box under the options)</h2>
+    <div class="opt pick"><input type="checkbox" aria-label="Pick"><div><span class="chip pick">Model's pick</span><div>Households who share a fridge and do the food shopping</div><span class="why">Why? ▴</span>
+      <dl><dt>Goal</dt><dd>Directly cuts home food waste</dd><dt>Size</dt><dd>Many</dd><dt>Why us</dt><dd>Fits Google Home and the assistant in kitchens</dd><dt>Problem strength</dt><dd>Daily and costly</dd><dt>Learn soon</dt><dd>Easy to find this week</dd><dt>Could be wrong if</dt><dd>Families don't lose track of food</dd></dl></div></div>
+    <div class="opt"><input type="checkbox" aria-label="Pick"><div><span class="chip runner">Runner-up</span><div>Grocers and food retailers</div><span class="why">Why? ▾</span></div></div>
+    <div class="opt"><input type="checkbox" aria-label="Pick"><div><div>Appliance makers and retail partners</div><span class="why">Why? ▾</span></div></div>
+    <p class="note">"Could be wrong if" moves into the pick's Why?. Same in step 7.</p>
+  </div>
+</div>
+</body>
+</html>

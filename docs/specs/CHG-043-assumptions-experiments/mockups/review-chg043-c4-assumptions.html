@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-043 mockup: C4 Assumptions, table and matrix</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>
+.w{border-radius:4px;padding:5px 6px;font-size:11px;margin-bottom:4px;background:#f4f5f7;border:1px solid #dcdde0}
+.add{color:#2f5bd3;font-size:11px}
+.q{color:#6a6f76;font-size:11px}
+.a{display:flex;gap:6px;border-radius:4px;padding:5px 6px;font-size:11px;background:#f4f5f7;border:1px solid #dcdde0;border-left:6px solid}
+.fc{border-left-color:#0f6e56}.sc{border-left-color:#993c1d}.gl{border-left-color:#534ab7}
+.on{outline:1.5px solid #3b6d11}
+.n{font-size:10px;font-weight:600}.nfc{color:#0f6e56}.nsc{color:#993c1d}.ngl{color:#534ab7}
+.qd{border-radius:8px;padding:8px;min-height:110px;display:flex;flex-direction:column;gap:5px}
+.mx{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:6px;max-width:820px}
+.lg{display:inline-block;width:6px;height:14px;vertical-align:-2px;margin-right:4px}
+</style></head>
+<body>
+<h1>CHG-043 · C4 Assumptions: write in the table, choose in the matrix</h1>
+<p class="sub">New Block C order: assumptions and experiments for all three options come before the MVP.</p>
+
+<h2>View 1 · Table (write only, nothing selected here)</h2>
+<div class="panel">
+<div class="bar"><span class="done">✓ C3 Options</span><span class="now">C4 Assumptions</span><span>Experiments</span><span>C5 MVP</span></div>
+<div style="margin-bottom:8px"><button class="primary">1 · Table (write)</button> <button>2 · Importance × Evidence (choose)</button></div>
+<p style="margin:0 0 6px"><b>What must be true for each solution to succeed?</b></p>
+<table style="min-width:720px">
+<thead><tr><th style="width:18%">Category</th><th>Fridge cam</th><th>Snap &amp; cook</th><th>Grocery list</th></tr></thead>
+<tbody>
+<tr><td><b>Desirability</b><div class="q">Do they really want it and will they use it?</div></td>
+<td><div class="w">Is seeing what's inside enough for her to decide dinner, with no recipes?</div><span class="add">+ add</span></td>
+<td><div class="w">Will she take a photo of the fridge when she gets home tired, instead of ordering?</div><div class="w">Are 3 meal ideas quick enough to beat a takeaway at 9 pm?</div><span class="add">+ add</span></td>
+<td><div class="w">Will she go through her leftovers every Sunday to build the list?</div><span class="add">+ add</span></td></tr>
+<tr><td><b>Usability</b><div class="q">Do they understand it and use it without help?</div></td>
+<td><div class="w">Can she tell what's inside from a small phone image?</div><span class="add">+ add</span></td>
+<td><div class="w">Can she frame the shelves so every product shows?</div><span class="add">+ add</span></td>
+<td><span class="chip warn">⚠ none yet</span><br><span class="add">+ add</span></td></tr>
+<tr><td><b>Feasibility</b><div class="q">Can we build it with our tech and resources?</div></td>
+<td><div class="w">Will the camera survive the cold and damp without the battery failing?</div><span class="add">+ add</span></td>
+<td><div class="w">Can the AI tell what food is inside boxes or opaque bags?</div><span class="add">+ add</span></td>
+<td><div class="w">Can we know what's left without a camera?</div><span class="add">+ add</span></td></tr>
+<tr><td><b>Viability</b><div class="q">Is it profitable and does it fit the business?</div></td>
+<td><div class="w">Will she pay for the camera hardware?</div><span class="add">+ add</span></td>
+<td><span class="chip warn">⚠ none yet</span><br><span class="add">+ add</span></td>
+<td><div class="w">Would grocers pay to be on the list?</div><span class="add">+ add</span></td></tr>
+<tr><td><b>Ethics</b><div class="q">Is it safe and respectful of privacy and wellbeing?</div></td>
+<td><div class="w">Can we promise photos of her home are never shared? <span class="q">(guardrail)</span></div><span class="add">+ add</span></td>
+<td><div class="w">Do her photos reveal nothing about her private habits?</div><span class="add">+ add</span></td>
+<td><span class="chip warn">⚠ none yet</span><br><span class="add">+ add</span></td></tr>
+</tbody></table>
+<div style="margin-top:8px"><button>Open the Guide</button> <button>Walk the story map for ideas</button> <button>Pre-mortem</button></div>
+<p class="small muted">Assumptions are written as explicit questions. "+ add" in every cell. ⚠ = nothing yet for that solution in that category.</p>
+</div>
+
+<h2>View 2 · Importance × Evidence (choose what to test)</h2>
+<div class="panel">
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;align-items:center">
+<span><span class="lg" style="background:#0f6e56"></span>Fridge cam <span class="muted">1 of 2</span></span>
+<span><span class="lg" style="background:#993c1d"></span>Snap &amp; cook <span class="muted">2 of 2</span></span>
+<span><span class="lg" style="background:#534ab7"></span>Grocery list <span class="muted">1 of 2</span></span>
+</div>
+<div class="mx">
+<div style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center" class="muted">Importance →</div>
+<div class="qd" style="background:#fcebeb;border:1.5px solid #e24b4a"><b style="color:#a32d2d">Test first · important, little evidence</b>
+<label class="a sc on"><input type="checkbox" checked aria-label="Test"><span><span class="n nsc">Snap &amp; cook</span> <span class="chip pick">Model recommends</span><br>Will she take a photo when she gets home tired, instead of ordering?</span></label>
+<label class="a fc on"><input type="checkbox" checked aria-label="Test"><span><span class="n nfc">Fridge cam</span> <span class="chip pick">Model recommends</span><br>Is seeing what's inside enough to decide dinner, with no recipes?</span></label>
+<label class="a gl on"><input type="checkbox" checked aria-label="Test"><span><span class="n ngl">Grocery list</span> <span class="chip pick">Model recommends</span><br>Will she go through her leftovers every Sunday?</span></label>
+<label class="a sc on"><input type="checkbox" checked aria-label="Test"><span><span class="n nsc">Snap &amp; cook</span><br>Can the AI tell food inside boxes or opaque bags?</span></label></div>
+<div class="qd" style="background:#f4f5f7;border:1px solid #dcdde0"><b class="muted">Important, some evidence</b>
+<label class="a fc"><input type="checkbox" aria-label="Test"><span><span class="n nfc">Fridge cam</span> · guardrail<br>Can we promise photos of her home are never shared?</span></label>
+<label class="a sc"><input type="checkbox" aria-label="Test"><span><span class="n nsc">Snap &amp; cook</span><br>Are 3 meal ideas quick enough to beat a takeaway?</span></label></div>
+<div></div>
+<div class="qd" style="background:#f4f5f7;border:1px solid #dcdde0"><b class="muted">Less important, little evidence</b>
+<label class="a sc"><input type="checkbox" aria-label="Test"><span><span class="n nsc">Snap &amp; cook</span><br>Can she frame the shelves so every product shows?</span></label>
+<label class="a fc"><input type="checkbox" aria-label="Test"><span><span class="n nfc">Fridge cam</span><br>Will she pay for the camera hardware?</span></label></div>
+<div class="qd" style="background:#f4f5f7;border:1px solid #dcdde0"><b class="muted">Less important, some evidence</b>
+<label class="a gl"><input type="checkbox" aria-label="Test"><span><span class="n ngl">Grocery list</span><br>Can we know what's left without a camera?</span></label></div>
+<div></div><div style="grid-column:2 / span 2;text-align:center" class="muted">Evidence → (little … some)</div>
+</div>
+<p class="small muted">The PM places each assumption; the tool only hints the evidence side from what users said. Checks only here: at most 2 per solution; the model recommends at least 1 per solution. Each card shows its solution only with a coloured stripe on the left edge (plain background) and the solution's name. Unplaced assumptions wait in a list under the map. Nothing comes ticked in the app (ticked here to illustrate).</p>
+</div>
+</body></html>

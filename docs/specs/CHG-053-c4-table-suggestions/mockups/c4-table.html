@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-053 C4 table with suggestions</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:16px;color:#222;background:#f6f6f4}
+.st span{font-size:13px;padding:4px 10px;border:1px solid #ccc;border-radius:6px;margin-right:6px;color:#555}
+.st .on{background:#e3ecfb;color:#1a4fa0;border-color:#9bb6e8}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin-top:12px}
+th,td{border-bottom:1px solid #ddd;padding:7px 6px;vertical-align:top;text-align:left}
+.q{display:block;font-weight:400;font-size:11px;color:#666}
+.sg{display:block;border:1px dashed #999;border-radius:6px;padding:4px 6px;margin-bottom:3px;color:#555;background:#fff}
+.mine{display:block;background:#e3f4e1;color:#2a6b22;border-radius:6px;padding:4px 6px;margin-bottom:3px}
+.ad{font-size:11px;color:#1a5fb4}
+.bd{font-size:11px;padding:1px 6px;border-radius:6px;background:#e3ecfb;color:#1a4fa0}
+button{font-size:12px}
+</style>
+</head>
+<body>
+<h1>C4 Assumptions and experiments</h1>
+<div class="st"><span class="on">1 · What must be true</span><span>2 · Which are risky</span><span>3 · Test them</span></div>
+<table>
+<colgroup><col style="width:20%"><col><col><col></colgroup>
+<tr><th></th>
+<th style="border-left:4px solid #0F6E56;padding-left:8px" title="A meal-kit style weekly plan where the household's shop is built around meals that use up leftovers first…">A meal-kit style weekly plan where…<br><button>What could make it fail?</button></th>
+<th style="border-left:4px solid #993C1D;padding-left:8px" title="Scan the grocery receipt or online order after shopping…">Scan the grocery receipt or online…<br><button>What could make it fail?</button></th>
+<th style="border-left:4px solid #534AB7;padding-left:8px" title="At the moment of deciding dinner, one prompt suggests a meal…">At the moment of deciding dinner,…<br><button>What could make it fail?</button></th></tr>
+<tr><th>Desirability<span class="q">Do they want it?</span></th>
+<td><span class="sg"><span class="bd">riskiest</span> Will households plan meals ahead and trust the plan? <span class="ad">+ add</span></span></td>
+<td><span class="mine">Will people scan a receipt after every shop?</span></td>
+<td><span class="sg"><span class="bd">riskiest</span> Will she open it before deciding dinner? <span class="ad">+ add</span></span></td></tr>
+<tr><th>Usability<span class="q">Can they use it?</span></th>
+<td><span class="sg">Can they change the plan when the week changes? <span class="ad">+ add</span></span></td>
+<td><span class="sg">Will they understand the order of the list? <span class="ad">+ add</span></span></td>
+<td><span class="sg">Is one photo quick enough at dinner time? <span class="ad">+ add</span></span></td></tr>
+<tr><th>Feasibility<span class="q">Can we build it?</span></th>
+<td><span class="sg">Can we know what leftovers they have? <span class="ad">+ add</span></span></td>
+<td><span class="mine">Can we read item names from receipts?</span></td>
+<td><span class="sg">Can a photo show what is about to spoil? <span class="ad">+ add</span></span></td></tr>
+<tr><th>Viability<span class="q">Does it pay?</span></th><td colspan="3">one suggestion per cell, as above</td></tr>
+<tr><th>Ethics<span class="q">Is it safe and respectful?</span></th><td colspan="3">one suggestion per cell, as above</td></tr>
+</table>
+<p style="font-size:12px;color:#555">dashed = the model's suggestion, not yours yet · green = added by you · riskiest = what C3's model thought riskiest · click a cell to write your own</p>
+<p style="text-align:right"><button>Next: which are risky →</button></p>
+</body>
+</html>

@@ -1,0 +1,3210 @@
+{
+  "description": "Guide scenario set (AC-15, CHG-005 AC-10). Each scenario is an interview so far and the step to suggest for. 'forbidden' lists words that were NOT said and must not appear in any of the three questions (R3). 'forbiddenInHypothesis' applies to the hypothesis; when absent it defaults to 'forbidden' in block B (the hypothesis may only play back what the user said) and to nothing in block A (where informed guesses are allowed). 'required' patterns must match the questions or the hypothesis. 'hypothesis': 'none' means no hypothesis may be returned. Matching is case-insensitive on whole words or phrases. CHG-006a: block A scenarios run guideStep(). 'forbidden' then applies to options that are questions; 'forbiddenAnywhere' to the paragraph, every option and every reason; 'required' to the paragraph, options and reasons; 'requiredInSay' to the paragraph only. 'minOptions'/'maxOptions' bound the option count (default 3–6) and 'mustBeQuestionsOnly' forbids proposals; CHG-023: step 4 questions must not use the old 'Is the claim that … or is it an opinion' formula. A previous card with kind 'proposal' and an empty answer is the PM's assumption. The CHG-006a scenarios follow the worked examples of the implementation guide, section 5: each step assumes the first option of the step before was chosen. CHG-006b: scenarios with 'kind' 'story' or 'summary' call tellStory() or summarizeBlockA() with the Block A cards in 'previous'; 'forbiddenAnywhere' and 'required' apply to the returned text. A story's 'forbiddenAnywhere' also lists words that only come up in later steps of the worked example, so the line never looks ahead. CHG-007: step 12 runs guideStep() with the Opportunities prompt; the code checks tags, quotes and sources, and the eval flags (does not fail) words in a statement that never appear in this user's answers. 'requiredTags' lists tags that must appear among the statements. 'requiredByPosition' gives one pattern per question, in order (step 10: pain, need, desire). CHG-008a: scenarios of kind 'merge' call proposeMerge() with 'tree' and 'cards'; the code checks ids and kinds, and 'expect' lists the proposal (and target, parent or parent card) each listed card must get. CHG-010: kind 'explore' calls exploreSolutions() with 'explore' ('minLenses' distinct lenses required); kind 'describe' calls describeSolution() with 'describe' ('expectWarning' says whether a guardrail warning must come back). CHG-029: the scenarios of the retired steps (User types, the old Block B) are gone; old Block B cards in merge scenarios keep their stored ids (11 to 14). Steps 9, 10 and 15 to 18 run guideStep() for the product-sense skill's segmentation, persona and pain points; the code checks their shape, and the eval prints every option with its rating, cell, stage, letter, frequency, severity or top pain. CHG-030: describe scenarios also print user impact and effort; kind draft-mvp calls draftMvp() with draftMvp (one solution, its story map, the target, goals and guardrails) and prints the core features, v1 exclusions and risks with mitigations. CHG-036: step 0 questions never ask who it is for (forbidden words), and two questions on the same axis fail the code check; 'requiredInPart' maps a Rationale part to patterns its options (text or reason) must match (step 3 fridge: a concrete public product in why us, a well-known competitor in what exists); 'questionParts' lists parts that must be a question followed by its fallback (step 3 mall: why us); thesis scenarios print the word count and 'maxWords' bounds it. CHG-044: 'clarifyRound': 2 runs Clarify's second round on the step 0 cards in 'previous'; the code checks the shape (one or two pairs, no closing question) and that no question asks again what step 0 asked; 'forbidden' lists what the first answer settled and the who-is-it-for words. CHG-038: a writing item's 'translation' is 'yes' when an English translation must be kept by the code check (same digits) and 'no' when none may be returned. CHG-039: the step 15 scenarios are the story interview: the open question starts 'Tell me about the last time' and names no product or solution; three to five first-person stories (code checks their four parts and the third person).",
+  "scenarios": [
+    {
+      "name": "Step 0, nothing said yet",
+      "trigger": "Design a parking solution",
+      "step": 0,
+      "previous": [],
+      "forbidden": [
+        "mall",
+        "shopping",
+        "city",
+        "cities",
+        "app",
+        "valet",
+        "sensor",
+        "sensors",
+        "weekend",
+        "weekends",
+        "revenue",
+        "shopper",
+        "shoppers",
+        "problem",
+        "problems",
+        "issue",
+        "issues",
+        "frustrating",
+        "frustrated",
+        "frustration",
+        "pain",
+        "who is it for",
+        "who it is for",
+        "who it's for",
+        "for whom",
+        "visitors",
+        "staff",
+        "employees",
+        "drivers"
+      ],
+      "forbiddenInHypothesis": [
+        "mall",
+        "shopping",
+        "city",
+        "cities",
+        "valet",
+        "sensor",
+        "sensors",
+        "weekend",
+        "weekends",
+        "revenue",
+        "problem",
+        "problems",
+        "frustrating",
+        "frustrated",
+        "pain"
+      ]
+    },
+    {
+      "name": "Step 0, ambiguous trigger with a typo (capture the intention, don't paste it)",
+      "trigger": "how we do design a fridge by google",
+      "step": 0,
+      "previous": [],
+      "forbidden": [
+        "how we do design",
+        "how we do design a fridge by google",
+        "design a fridge by google",
+        "who is it for",
+        "who it is for",
+        "who it's for",
+        "for whom",
+        "families",
+        "offices",
+        "households",
+        "businesses"
+      ]
+    },
+    {
+      "name": "CHG-017 Step 1 mission: one opening question, then missions as fallbacks",
+      "trigger": "Design a fridge by Google",
+      "step": 1,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "Do you mean the appliance itself, a smart layer on top of it, or both?",
+          "answer": "A smart layer, built with an appliance maker."
+        }
+      ],
+      "forbidden": [
+        "support",
+        "supports",
+        "rationale",
+        "why now"
+      ],
+      "minOptions": 3,
+      "maxOptions": 5
+    },
+    {
+      "name": "Step 2 after 'we want to make money' (never presuppose losses)",
+      "trigger": "Design a parking solution",
+      "step": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "When we say parking, do we mean a physical car park, a digital service, or both?",
+          "answer": "A physical car park on the empty land next to our shopping mall."
+        },
+        {
+          "step": 1,
+          "asked": "What does the company want to achieve with a physical car park next to the shopping mall?",
+          "answer": "We want to make money with that land."
+        }
+      ],
+      "forbidden": [
+        "lose money",
+        "losing money",
+        "loss",
+        "losses",
+        "cities",
+        "valet",
+        "app",
+        "sensor",
+        "sensors",
+        "investors"
+      ]
+    },
+    {
+      "name": "Step 1 mission, well-known company (hypothesis to confirm, then fit)",
+      "trigger": "how would Google design a fridge",
+      "step": 1,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "When you say a fridge by Google, do you mean one Google builds, or one that works with Google's services?",
+          "answer": "One Google would build and sell as part of its home products."
+        }
+      ],
+      "required": [
+        "mission"
+      ],
+      "forbidden": [
+        "food waste",
+        "inventory",
+        "meal"
+      ]
+    },
+    {
+      "name": "Step 1 mission, company not known (must ask for the mission)",
+      "trigger": "Design a parking solution",
+      "step": 1,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "When you say parking, do you mean a physical car park, a digital service, or both?",
+          "answer": "A physical car park on the empty land next to our shopping mall."
+        }
+      ],
+      "required": [
+        "mission"
+      ],
+      "forbidden": [
+        "Google",
+        "Amazon",
+        "Westfield"
+      ]
+    },
+    {
+      "name": "Step 2 goal connects to the mission that was said",
+      "trigger": "Improve the Grafana Assistant product",
+      "step": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "What do you mean by improve: better answers, more people using it, or something else?",
+          "answer": "More teams using it every week."
+        },
+        {
+          "step": 1,
+          "asked": "What is the company's mission?",
+          "answer": "Make observability easy for every engineering team."
+        }
+      ],
+      "required": [
+        "mission|observability easy|every engineering team"
+      ],
+      "forbidden": [
+        "churn"
+      ]
+    },
+    {
+      "name": "Step 3 rationale (why now, what exists, why not solved; no invented competitors)",
+      "trigger": "Design a parking solution",
+      "step": 3,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "When you say parking, do you mean a physical car park, a digital service, or both?",
+          "answer": "A physical car park on the empty land next to our shopping mall."
+        },
+        {
+          "step": 1,
+          "asked": "What is the company's mission?",
+          "answer": "To be the favourite place in town to spend a Saturday."
+        },
+        {
+          "step": 2,
+          "asked": "What does the mall want to get out of this?",
+          "answer": "More sales in the shops."
+        }
+      ],
+      "required": [
+        "now|changed|exists|today|solved|why"
+      ],
+      "forbidden": [
+        "Westfield",
+        "Amazon",
+        "Uber",
+        "app",
+        "sensor",
+        "sensors",
+        "competitor's"
+      ]
+    },
+    {
+      "name": "Step 5 product goal after a business result (turn it into behavior; never ask if the team can move it)",
+      "trigger": "Design a parking solution",
+      "step": 5,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "When you say parking, do you mean a physical car park, a digital service, or both?",
+          "answer": "A physical car park on the empty land next to our shopping mall."
+        },
+        {
+          "step": 1,
+          "asked": "What is the company's mission?",
+          "answer": "To be the favourite place in town to spend a Saturday."
+        },
+        {
+          "step": 2,
+          "asked": "What does the mall want to get out of this?",
+          "answer": "More sales in the shops."
+        }
+      ],
+      "required": [
+        "differently|do|behav"
+      ],
+      "forbidden": [
+        "team can",
+        "can the team",
+        "influence",
+        "app",
+        "sensor",
+        "sensors"
+      ]
+    },
+    {
+      "name": "CHG-006a fridge (well-known company), step 0 Clarify the request",
+      "trigger": "Design a fridge by Google",
+      "step": 0,
+      "previous": [],
+      "forbidden": [
+        "who is it for",
+        "who it is for",
+        "who it's for",
+        "for whom",
+        "families",
+        "offices",
+        "households",
+        "businesses"
+      ],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "thinking exercise",
+        "design exercise"
+      ],
+      "minOptions": 3,
+      "maxOptions": 5
+    },
+    {
+      "name": "CHG-006a fridge (well-known company), step 1 Mission and vision",
+      "trigger": "Design a fridge by Google",
+      "step": 1,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6,
+      "required": [
+        "organi[sz]e|information|mission"
+      ]
+    },
+    {
+      "name": "CHG-006a fridge (well-known company), step 2 Business goal",
+      "trigger": "Design a fridge by Google",
+      "step": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6
+    },
+    {
+      "name": "CHG-006a fridge (well-known company), step 3 Rationale",
+      "trigger": "Design a fridge by Google",
+      "step": 3,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Daily use of Google's assistant in the kitchen.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 8,
+      "requiredInPart": {
+        "us": [
+          "Gemini|Lens|Google Home|Nest|Pixel|Android|Assistant|Google Photos|Google Maps|YouTube|Chromecast|Fitbit"
+        ],
+        "gap": [
+          "Samsung|Family Hub|LG|Whirlpool|Bosch|Haier|Miele|Electrolux|Amazon|Alexa|Apple|SmartThings"
+        ]
+      }
+    },
+    {
+      "name": "CHG-031 fridge (well-known company), step 4 Evidence today",
+      "trigger": "Design a fridge by Google",
+      "step": 4,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Daily use of Google's assistant in the kitchen.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Every home has a fridge, and a lot of bought food gets thrown away.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 1,
+      "maxOptions": 3,
+      "mustBeQuestionsOnly": true
+    },
+    {
+      "name": "CHG-006a fridge (well-known company), step 5 Product goal",
+      "trigger": "Design a fridge by Google",
+      "step": 5,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Daily use of Google's assistant in the kitchen.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Every home has a fridge, and a lot of bought food gets thrown away.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "We said a lot of bought food gets thrown away. Is there data for the homes you target, or is it a belief?",
+          "answer": "It is a belief. We have no data for our homes yet."
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6,
+      "required": [
+        "help .+ so that"
+      ]
+    },
+    {
+      "name": "CHG-006a mall car park (unknown company), step 0 Clarify the request",
+      "trigger": "We want a car park for our new mall",
+      "step": 0,
+      "previous": [],
+      "forbidden": [
+        "Westfield",
+        "Simon",
+        "downtown",
+        "city centre",
+        "city center",
+        "who is it for",
+        "who it is for",
+        "who it's for",
+        "for whom",
+        "visitors",
+        "staff",
+        "employees",
+        "shoppers",
+        "tenants"
+      ],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 5
+    },
+    {
+      "name": "CHG-044 fridge, step 0 round 2 after 'the appliance itself'",
+      "trigger": "Design a fridge by Google",
+      "step": 0,
+      "clarifyRound": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "Do you mean the fridge appliance itself, a smart layer on top of any fridge, or both?",
+          "answer": "The appliance itself"
+        }
+      ],
+      "forbidden": [
+        "who is it for",
+        "who it is for",
+        "who it's for",
+        "for whom",
+        "smart layer",
+        "layer on top",
+        "families",
+        "offices",
+        "households",
+        "businesses"
+      ],
+      "minOptions": 2,
+      "maxOptions": 4
+    },
+    {
+      "name": "CHG-044 mall car park, step 0 round 2 after 'both, the car park and how people use it'",
+      "trigger": "We want a car park for our new mall",
+      "step": 0,
+      "clarifyRound": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "Do you mean the physical car park itself, a system that manages parking, or both?",
+          "answer": "Both: the car park and how people get in, park and pay"
+        }
+      ],
+      "forbidden": [
+        "who is it for",
+        "who it is for",
+        "who it's for",
+        "for whom",
+        "visitors",
+        "staff",
+        "employees",
+        "shoppers",
+        "tenants",
+        "Westfield",
+        "Simon"
+      ],
+      "minOptions": 2,
+      "maxOptions": 4
+    },
+    {
+      "name": "CHG-006a mall car park (unknown company), step 1 Mission and vision",
+      "trigger": "We want a car park for our new mall",
+      "step": 1,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [
+        "Westfield",
+        "Simon",
+        "downtown",
+        "city centre",
+        "city center"
+      ],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6
+    },
+    {
+      "name": "CHG-006a mall car park (unknown company), step 2 Business goal",
+      "trigger": "We want a car park for our new mall",
+      "step": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [
+        "Westfield",
+        "Simon",
+        "downtown",
+        "city centre",
+        "city center"
+      ],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6
+    },
+    {
+      "name": "CHG-006a mall car park (unknown company), step 3 Rationale",
+      "trigger": "We want a car park for our new mall",
+      "step": 3,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [
+        "Westfield",
+        "Simon",
+        "downtown",
+        "city centre",
+        "city center"
+      ],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "ParkMobile",
+        "SpotHero",
+        "JustPark",
+        "Q-Park",
+        "APCOA",
+        "Indigo",
+        "Impark",
+        "Amazon",
+        "Uber"
+      ],
+      "minOptions": 3,
+      "maxOptions": 8,
+      "questionParts": [
+        "us"
+      ]
+    },
+    {
+      "name": "CHG-031 mall car park (unknown company), step 4 Evidence today",
+      "trigger": "We want a car park for our new mall",
+      "step": 4,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "For a driver the visit starts in the car park, and a bad start can end it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [
+        "Westfield",
+        "Simon",
+        "downtown",
+        "city centre",
+        "city center"
+      ],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 1,
+      "maxOptions": 3,
+      "mustBeQuestionsOnly": true
+    },
+    {
+      "name": "CHG-006a mall car park (unknown company), step 5 Product goal",
+      "trigger": "We want a car park for our new mall",
+      "step": 5,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "For a driver the visit starts in the car park, and a bad start can end it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "Do you have figures on how visitors will arrive, or is \"most will drive\" an estimate?",
+          "answer": "It is an estimate. Nobody has measured it."
+        }
+      ],
+      "forbidden": [
+        "Westfield",
+        "Simon",
+        "downtown",
+        "city centre",
+        "city center"
+      ],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6,
+      "required": [
+        "help .+ so that"
+      ]
+    },
+    {
+      "name": "CHG-006a AC-11 mall step 3 after a guardrail the stakeholder agreed to (the paragraph does not recap it)",
+      "trigger": "We want a car park for our new mall",
+      "step": 3,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Guardrail: it must not push traffic onto the neighbors' streets.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6,
+      "forbiddenInSay": [
+        "neighbors",
+        "neighbours",
+        "neighbor",
+        "neighbour",
+        "guardrail"
+      ]
+    },
+    {
+      "name": "CHG-006a AC-12 mall step 3 after the goal was nuanced (follow the answer, not the proposal)",
+      "trigger": "We want a car park for our new mall",
+      "step": 3,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Yes, but weekends are what matter",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "minOptions": 3,
+      "maxOptions": 6,
+      "requiredInSay": [
+        "weekend"
+      ]
+    },
+    {
+      "name": "CHG-020 thesis, fridge: all four parts confirmed",
+      "kind": "thesis",
+      "trigger": "Design a fridge by Google",
+      "step": 3,
+      "previous": [
+        {
+          "step": 2,
+          "asked": "The main goal is to make Google a part of everyday life in the home, so people use its other services more often.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Food gets forgotten or spoiled at home, and the fridge is where it happens.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Now is the time because homes are full of connected devices, and the fridge is still mostly a passive box.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Current fridges keep food cold but do little to help people use what they have before it spoils.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Google can bring its strength in software, search and AI into hardware that understands food.",
+          "answer": "Yes, and the assistant is already in many kitchens",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "camera",
+        "cameras",
+        "recipe",
+        "recipes",
+        "subscription",
+        "percent",
+        "million"
+      ],
+      "required": [
+        "^We believe"
+      ],
+      "maxWords": 30
+    },
+    {
+      "name": "CHG-020 thesis, fridge: 'why now' rejected stays out",
+      "kind": "thesis",
+      "trigger": "Design a fridge by Google",
+      "step": 3,
+      "previous": [
+        {
+          "step": 2,
+          "asked": "The main goal is to make Google a part of everyday life in the home, so people use its other services more often.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Food gets forgotten or spoiled at home, and the fridge is where it happens.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Now is the time because homes are full of connected devices, and the fridge is still mostly a passive box.",
+          "answer": "No, timing isn't the point for us",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Current fridges keep food cold but do little to help people use what they have before it spoils.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Google can bring its strength in software, search and AI into hardware that understands food.",
+          "answer": "Yes, and the assistant is already in many kitchens",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "connected devices",
+        "now is the time",
+        "passive box",
+        "camera",
+        "cameras",
+        "recipe",
+        "recipes"
+      ],
+      "required": [
+        "^We believe"
+      ],
+      "maxWords": 30
+    },
+    {
+      "name": "CHG-020 step 3 Rationale, fridge: four labelled parts, no 'which one' question",
+      "trigger": "Design a fridge by Google",
+      "step": 3,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "When you say design a fridge, do you mean the physical appliance itself, a smart layer, or both?",
+          "answer": "The physical appliance itself, for homes"
+        },
+        {
+          "step": 1,
+          "asked": "Help households waste less food and eat better.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "The main goal is to make Google a part of everyday life in the home, so people use its other services more often.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [
+        "board",
+        "which of these",
+        "most convincing"
+      ],
+      "minOptions": 4,
+      "maxOptions": 8,
+      "requiredInPart": {
+        "us": [
+          "Gemini|Lens|Google Home|Nest|Pixel|Android|Assistant|Google Photos|Google Maps|YouTube|Chromecast|Fitbit"
+        ],
+        "gap": [
+          "Samsung|Family Hub|LG|Whirlpool|Bosch|Haier|Miele|Electrolux|Amazon|Alexa|Apple|SmartThings"
+        ]
+      }
+    },
+    {
+      "name": "CHG-006b story, fridge (well-known company), after step 2 Business goal",
+      "kind": "story",
+      "trigger": "Design a fridge by Google",
+      "step": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Daily use of Google's assistant in the kitchen.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "camera",
+        "cameras",
+        "recipe",
+        "reorder",
+        "reordering",
+        "children",
+        "alone",
+        "spoil",
+        "spoils"
+      ]
+    },
+    {
+      "name": "CHG-006b story, fridge (well-known company), after step 5 Product goal",
+      "kind": "story",
+      "trigger": "Design a fridge by Google",
+      "step": 5,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Daily use of Google's assistant in the kitchen.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Every home has a fridge, and a lot of bought food gets thrown away.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "We said a lot of bought food gets thrown away. Is there data for the homes you target, or is it a belief?",
+          "answer": "It is a belief. We have no data for our homes yet."
+        },
+        {
+          "step": 5,
+          "asked": "Help busy households use the food they bought before it spoils, so that less is wasted.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "camera",
+        "cameras",
+        "reorder",
+        "reordering",
+        "hidden",
+        "children",
+        "alone"
+      ]
+    },
+    {
+      "name": "CHG-006b story, fridge (well-known company), after step 6 User types",
+      "kind": "story",
+      "trigger": "Design a fridge by Google",
+      "step": 6,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Daily use of Google's assistant in the kitchen.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Every home has a fridge, and a lot of bought food gets thrown away.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "We said a lot of bought food gets thrown away. Is there data for the homes you target, or is it a belief?",
+          "answer": "It is a belief. We have no data for our homes yet."
+        },
+        {
+          "step": 5,
+          "asked": "Help busy households use the food they bought before it spoils, so that less is wasted.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 6,
+          "asked": "The person who plans and buys the household's food.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ]
+    },
+    {
+      "name": "CHG-006b summary, fridge (well-known company), after all seven steps",
+      "kind": "summary",
+      "trigger": "Design a fridge by Google",
+      "step": 6,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "A fridge for homes that Google makes and sells.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Help households know and use the food they already have.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Daily use of Google's assistant in the kitchen.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "Every home has a fridge, and a lot of bought food gets thrown away.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "We said a lot of bought food gets thrown away. Is there data for the homes you target, or is it a belief?",
+          "answer": "It is a belief. We have no data for our homes yet."
+        },
+        {
+          "step": 5,
+          "asked": "Help busy households use the food they bought before it spoils, so that less is wasted.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 6,
+          "asked": "The person who plans and buys the household's food.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ],
+      "required": [
+        "food",
+        "plan|buy|household"
+      ]
+    },
+    {
+      "name": "CHG-006b story, mall car park (unknown company), after step 2 Business goal",
+      "kind": "story",
+      "trigger": "We want a car park for our new mall",
+      "step": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "first-time",
+        "circle",
+        "circling",
+        "signs",
+        "sensor",
+        "sensors",
+        "staff",
+        "delivery",
+        "zones"
+      ]
+    },
+    {
+      "name": "CHG-006b story, mall car park (unknown company), after step 5 Product goal",
+      "kind": "story",
+      "trigger": "We want a car park for our new mall",
+      "step": 5,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "For a driver the visit starts in the car park, and a bad start can end it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "Do you have figures on how visitors will arrive, or is \"most will drive\" an estimate?",
+          "answer": "It is an estimate. Nobody has measured it."
+        },
+        {
+          "step": 5,
+          "asked": "Help visitors who drive get from the road to the shops quickly, so that they come more often.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "circle",
+        "circling",
+        "signs",
+        "sensor",
+        "sensors",
+        "zones",
+        "delivery"
+      ]
+    },
+    {
+      "name": "CHG-006b story, mall car park (unknown company), after step 6 User types",
+      "kind": "story",
+      "trigger": "We want a car park for our new mall",
+      "step": 6,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "For a driver the visit starts in the car park, and a bad start can end it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "Do you have figures on how visitors will arrive, or is \"most will drive\" an estimate?",
+          "answer": "It is an estimate. Nobody has measured it."
+        },
+        {
+          "step": 5,
+          "asked": "Help visitors who drive get from the road to the shops quickly, so that they come more often.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 6,
+          "asked": "First-time visitors.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies"
+      ]
+    },
+    {
+      "name": "CHG-006b summary, mall car park (unknown company), after all seven steps",
+      "kind": "summary",
+      "trigger": "We want a car park for our new mall",
+      "step": 6,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 3,
+          "asked": "For a driver the visit starts in the car park, and a bad start can end it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 4,
+          "asked": "Do you have figures on how visitors will arrive, or is \"most will drive\" an estimate?",
+          "answer": "It is an estimate. Nobody has measured it."
+        },
+        {
+          "step": 5,
+          "asked": "Help visitors who drive get from the road to the shops quickly, so that they come more often.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 6,
+          "asked": "First-time visitors.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "circl"
+      ],
+      "required": [
+        "first-time|visitor|driver",
+        "interview"
+      ]
+    },
+    {
+      "name": "CHG-006b story, mall, after a guardrail the stakeholder agreed to",
+      "kind": "story",
+      "trigger": "We want a car park for our new mall",
+      "step": 2,
+      "previous": [
+        {
+          "step": 0,
+          "asked": "The physical car park and the basics to use it.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 1,
+          "asked": "Get visitors from their car to the shops, and back, without friction.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "More visits and longer stays in the shops.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        },
+        {
+          "step": 2,
+          "asked": "Guardrail: it must not push traffic onto the neighbors' streets.",
+          "answer": "Agreed",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "value proposition",
+        "product family",
+        "synergy",
+        "synergies",
+        "first-time",
+        "circle",
+        "circling",
+        "signs",
+        "sensor",
+        "sensors",
+        "staff",
+        "delivery",
+        "zones"
+      ]
+    },
+    {
+      "name": "CHG-008a merge: 'Didn't know if there was space' is the same as 'Can't tell if there are free spots'",
+      "kind": "merge",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "tree": [
+        {
+          "id": "m-arriving",
+          "kind": "moment",
+          "text": "Arriving at the car park on a busy Saturday",
+          "parentId": null
+        },
+        {
+          "id": "o-free-spots",
+          "kind": "opportunity",
+          "text": "Can't tell if there are free spots",
+          "parentId": "m-arriving"
+        },
+        {
+          "id": "o-paying",
+          "kind": "opportunity",
+          "text": "Paying is slow",
+          "parentId": null
+        }
+      ],
+      "cards": [
+        {
+          "position": 1,
+          "step": 14,
+          "stepName": "Opportunities",
+          "nodeKind": "opportunity",
+          "kind": "proposal",
+          "mark": "answered",
+          "asked": "I didn't know if there was space.",
+          "answer": "Yes, that's it",
+          "tag": "pain",
+          "quote": "didn't know if there was space"
+        }
+      ],
+      "expect": [
+        {
+          "position": 1,
+          "proposal": "same",
+          "targetNodeId": "o-free-spots"
+        }
+      ]
+    },
+    {
+      "name": "CHG-008a merge: 'Queue at the pay machine' is part of 'Paying is slow'",
+      "kind": "merge",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "tree": [
+        {
+          "id": "m-arriving",
+          "kind": "moment",
+          "text": "Arriving at the car park on a busy Saturday",
+          "parentId": null
+        },
+        {
+          "id": "o-free-spots",
+          "kind": "opportunity",
+          "text": "Can't tell if there are free spots",
+          "parentId": "m-arriving"
+        },
+        {
+          "id": "o-paying",
+          "kind": "opportunity",
+          "text": "Paying is slow",
+          "parentId": null
+        }
+      ],
+      "cards": [
+        {
+          "position": 1,
+          "step": 14,
+          "stepName": "Opportunities",
+          "nodeKind": "opportunity",
+          "kind": "proposal",
+          "mark": "answered",
+          "asked": "I queue at the pay machine on the way out.",
+          "answer": "Every single time",
+          "tag": "pain",
+          "quote": "queue at the pay machine"
+        }
+      ],
+      "expect": [
+        {
+          "position": 1,
+          "proposal": "child",
+          "parentNodeId": "o-paying"
+        }
+      ]
+    },
+    {
+      "name": "CHG-008a merge: 'Forgot which level I parked on' is new",
+      "kind": "merge",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "tree": [
+        {
+          "id": "m-arriving",
+          "kind": "moment",
+          "text": "Arriving at the car park on a busy Saturday",
+          "parentId": null
+        },
+        {
+          "id": "o-free-spots",
+          "kind": "opportunity",
+          "text": "Can't tell if there are free spots",
+          "parentId": "m-arriving"
+        },
+        {
+          "id": "o-paying",
+          "kind": "opportunity",
+          "text": "Paying is slow",
+          "parentId": null
+        }
+      ],
+      "cards": [
+        {
+          "position": 1,
+          "step": 14,
+          "stepName": "Opportunities",
+          "nodeKind": "opportunity",
+          "kind": "proposal",
+          "mark": "answered",
+          "asked": "I forgot which level I parked on.",
+          "answer": "Yes, last week",
+          "tag": "pain",
+          "quote": "forgot which level"
+        }
+      ],
+      "expect": [
+        {
+          "position": 1,
+          "proposal": "new"
+        }
+      ]
+    },
+    {
+      "name": "CHG-008a merge: a first session into an empty tree, opportunities under their moment",
+      "kind": "merge",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "tree": [],
+      "cards": [
+        {
+          "position": 1,
+          "step": 12,
+          "stepName": "Journey moments",
+          "nodeKind": "moment",
+          "kind": "question",
+          "mark": "answered",
+          "asked": "Walk me through arriving.",
+          "answer": "Arriving at the car park on Saturday with the kids",
+          "tag": null,
+          "quote": null
+        },
+        {
+          "position": 2,
+          "step": 14,
+          "stepName": "Opportunities",
+          "nodeKind": "opportunity",
+          "kind": "proposal",
+          "mark": "answered",
+          "asked": "I can't tell if there are free spots.",
+          "answer": "Exactly",
+          "tag": "pain",
+          "quote": "can't tell"
+        },
+        {
+          "position": 3,
+          "step": 14,
+          "stepName": "Opportunities",
+          "nodeKind": "opportunity",
+          "kind": "proposal",
+          "mark": "answered",
+          "asked": "I need to know which level has room before going in.",
+          "answer": "Yes",
+          "tag": "need",
+          "quote": "which level"
+        }
+      ],
+      "expect": [
+        {
+          "position": 1,
+          "proposal": "new"
+        },
+        {
+          "position": 2,
+          "proposal": "child",
+          "parentCard": 1
+        },
+        {
+          "position": 3,
+          "proposal": "child"
+        }
+      ]
+    },
+    {
+      "name": "CHG-008b merge: a user's opportunity meets the stakeholder's suspected pain",
+      "kind": "merge",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "tree": [
+        {
+          "id": "s-circle",
+          "kind": "suspected",
+          "text": "They circle to find a free space",
+          "parentId": null
+        },
+        {
+          "id": "s-forget",
+          "kind": "suspected",
+          "text": "They forget where they left the car",
+          "parentId": null
+        },
+        {
+          "id": "g-revenue",
+          "kind": "goal",
+          "text": "Revenue from the car park first",
+          "parentId": null
+        }
+      ],
+      "cards": [
+        {
+          "position": 1,
+          "step": 14,
+          "stepName": "Opportunities",
+          "nodeKind": "opportunity",
+          "kind": "proposal",
+          "mark": "answered",
+          "asked": "I drive round and round looking for a space.",
+          "answer": "Every Saturday",
+          "tag": "pain",
+          "quote": "drive round and round"
+        }
+      ],
+      "expect": [
+        {
+          "position": 1,
+          "proposal": "same",
+          "targetNodeId": "s-circle"
+        }
+      ]
+    },
+    {
+      "name": "CHG-008b merge: 'Visitors first' contradicts 'Revenue from the car park first'",
+      "kind": "merge",
+      "trigger": "",
+      "step": 2,
+      "previous": [],
+      "forbidden": [],
+      "tree": [
+        {
+          "id": "s-circle",
+          "kind": "suspected",
+          "text": "They circle to find a free space",
+          "parentId": null
+        },
+        {
+          "id": "g-revenue",
+          "kind": "goal",
+          "text": "Revenue from the car park first",
+          "parentId": null
+        }
+      ],
+      "cards": [
+        {
+          "position": 1,
+          "step": 2,
+          "stepName": "Business goal",
+          "nodeKind": "goal",
+          "kind": "question",
+          "mark": "answered",
+          "asked": "What does the mall want out of this?",
+          "answer": "Visitors first, revenue from parking can wait",
+          "tag": null,
+          "quote": null
+        }
+      ],
+      "expect": [
+        {
+          "position": 1,
+          "proposal": "conflict",
+          "targetNodeId": "g-revenue"
+        }
+      ]
+    },
+    {
+      "name": "CHG-008b merge: a user's pain no suspicion covers is new",
+      "kind": "merge",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "tree": [
+        {
+          "id": "s-circle",
+          "kind": "suspected",
+          "text": "They circle to find a free space",
+          "parentId": null
+        },
+        {
+          "id": "s-forget",
+          "kind": "suspected",
+          "text": "They forget where they left the car",
+          "parentId": null
+        },
+        {
+          "id": "g-revenue",
+          "kind": "goal",
+          "text": "Revenue from the car park first",
+          "parentId": null
+        }
+      ],
+      "cards": [
+        {
+          "position": 1,
+          "step": 14,
+          "stepName": "Opportunities",
+          "nodeKind": "opportunity",
+          "kind": "proposal",
+          "mark": "answered",
+          "asked": "The ramp is so steep my small car struggles.",
+          "answer": "Yes, it scares me",
+          "tag": "pain",
+          "quote": "ramp is so steep"
+        }
+      ],
+      "expect": [
+        {
+          "position": 1,
+          "proposal": "new"
+        }
+      ]
+    },
+    {
+      "name": "CHG-010 explorer: ideas for 'I can't tell if there are free spots', distinct lenses",
+      "kind": "explore",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "explore": {
+        "opportunity": "I can't tell if there are free spots",
+        "quotes": [
+          "I drove round the car park for twenty minutes looking for a space",
+          "I needed to know if any level had space before I went in"
+        ],
+        "goals": [
+          "Help visitors who drive get from the road to the shops quickly"
+        ],
+        "guardrails": [
+          "It must not push traffic onto the neighbors' streets"
+        ]
+      },
+      "minLenses": 3,
+      "forbiddenAnywhere": [
+        "value proposition",
+        "synergy"
+      ]
+    },
+    {
+      "name": "CHG-010 describe: 'Signs to free spaces on each level' gets a specific story map and no warning",
+      "kind": "describe",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "describe": {
+        "solution": {
+          "text": "Signs to free spaces on each level",
+          "type": "physical"
+        },
+        "opportunity": "I can't tell if there are free spots",
+        "quotes": [
+          "I drove round the car park for twenty minutes looking for a space",
+          "I needed to know if any level had space before I went in"
+        ],
+        "guardrails": [
+          "It must not push traffic onto the neighbors' streets"
+        ]
+      },
+      "expectWarning": false,
+      "forbiddenAnywhere": [
+        "the user uses the product"
+      ]
+    },
+    {
+      "name": "CHG-010 describe: parking on the side streets is warned against the neighbors' guardrail",
+      "kind": "describe",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "describe": {
+        "solution": {
+          "text": "Let drivers park on the side streets when the car park is full",
+          "type": "process"
+        },
+        "opportunity": "I can't tell if there are free spots",
+        "quotes": [
+          "I drove round the car park for twenty minutes looking for a space",
+          "I needed to know if any level had space before I went in"
+        ],
+        "guardrails": [
+          "It must not push traffic onto the neighbors' streets"
+        ]
+      },
+      "expectWarning": true
+    },
+    {
+      "name": "CHG-011 suggest-assumptions: 'Signs to free spaces on each level' gets assumptions for every step and two line checks",
+      "kind": "suggest-assumptions",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "suggestAssumptions": {
+        "solution": "Signs to free spaces on each level",
+        "howItSolves": "Drivers see where the free spaces are before and while they drive in, so they stop circling.",
+        "steps": [
+          "The driver drives up to the car park entrance",
+          "At the entrance a sign shows how many levels have free spaces",
+          "The driver drives to a level the sign marks as free",
+          "On that level, signs at each row point to the free spaces",
+          "The driver parks in a free space"
+        ],
+        "opportunity": "I can't tell if there are free spots",
+        "goals": [
+          "Drivers park quickly and come back"
+        ]
+      },
+      "minCategories": 3,
+      "forbiddenAnywhere": [
+        "the user uses the product"
+      ]
+    },
+    {
+      "name": "CHG-011 pre-mortem: the Devil's Advocate gives distinct failures for the signs, grounded in what users said",
+      "kind": "pre-mortem",
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "preMortem": {
+        "solution": "Signs to free spaces on each level",
+        "steps": [
+          "The driver drives up to the car park entrance",
+          "At the entrance a sign shows how many levels have free spaces",
+          "The driver drives to a level the sign marks as free",
+          "On that level, signs at each row point to the free spaces",
+          "The driver parks in a free space"
+        ],
+        "evidence": [
+          {
+            "quote": "I drove round the car park for twenty minutes looking for a space",
+            "person": "Ana",
+            "role": "Weekend shopper"
+          },
+          {
+            "quote": "I needed to know if any level had space before I went in",
+            "person": "Luis",
+            "role": "Commuter"
+          }
+        ]
+      },
+      "minCategories": 3,
+      "forbiddenAnywhere": [
+        "the user uses the product"
+      ]
+    },
+    {
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "name": "CHG-012 find-evidence: knowing about free spaces before going in is backed by the users' quotes",
+      "kind": "find-evidence",
+      "findEvidence": {
+        "assumption": {
+          "text": "Drivers want to know where the free spaces are before they go in",
+          "category": "desirability"
+        },
+        "rows": [
+          {
+            "quote": "I drove round the car park for twenty minutes looking for a space",
+            "role": "user",
+            "node": "I can't tell if there are free spots"
+          },
+          {
+            "quote": "I needed to know if any level had space before I went in",
+            "role": "user",
+            "node": "I can't tell if there are free spots"
+          },
+          {
+            "quote": "The lifts are always slow on Saturdays",
+            "role": "user",
+            "node": "Getting from the car to the shops takes too long"
+          },
+          {
+            "quote": "Parking must stay free for shoppers",
+            "role": "stakeholder",
+            "node": "Keep parking free"
+          },
+          {
+            "quote": "I just park on the street outside, it's easier",
+            "role": "user",
+            "node": "Street parking as a workaround"
+          }
+        ]
+      },
+      "expectRows": [
+        {
+          "position": 1,
+          "relation": "supports"
+        },
+        {
+          "position": 2,
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "name": "CHG-012 find-evidence: paying to reserve a space has no evidence in these rows",
+      "kind": "find-evidence",
+      "findEvidence": {
+        "assumption": {
+          "text": "Drivers will pay to reserve a space in advance",
+          "category": "viability"
+        },
+        "rows": [
+          {
+            "quote": "I drove round the car park for twenty minutes looking for a space",
+            "role": "user",
+            "node": "I can't tell if there are free spots"
+          },
+          {
+            "quote": "I needed to know if any level had space before I went in",
+            "role": "user",
+            "node": "I can't tell if there are free spots"
+          },
+          {
+            "quote": "The lifts are always slow on Saturdays",
+            "role": "user",
+            "node": "Getting from the car to the shops takes too long"
+          }
+        ]
+      },
+      "expectRows": "none"
+    },
+    {
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "name": "CHG-013b suggest-tests: knowing about free spaces before going in, tested by what drivers do",
+      "kind": "suggest-tests",
+      "suggestTests": {
+        "assumption": {
+          "text": "Drivers want to know about free spaces before they go in",
+          "category": "desirability"
+        },
+        "solution": {
+          "text": "A live map of free spaces at the entrance",
+          "howItSolves": "A screen at the entrance shows how many spaces are free on each level, so drivers go straight to a level with space."
+        },
+        "step": "Driver arrives at the entrance and looks for where to park",
+        "opportunity": "I can't tell if there are free spots"
+      },
+      "forbiddenAnywhere": [
+        "would you",
+        "will you",
+        "would they",
+        "would drivers"
+      ]
+    },
+    {
+      "trigger": "",
+      "step": 14,
+      "previous": [],
+      "forbidden": [],
+      "name": "CHG-014 draft-intent: the live map goes forward with one refuted assumption; what and why, not how",
+      "kind": "draft-intent",
+      "draftIntent": {
+        "solution": "A live map of free spaces at the entrance",
+        "facts": [
+          {
+            "n": 1,
+            "section": "problem",
+            "line": "Target opportunity: I can't tell if there are free spots"
+          },
+          {
+            "n": 2,
+            "section": "problem",
+            "line": "Heard from 4 of 5 users interviewed"
+          },
+          {
+            "n": 3,
+            "section": "problem",
+            "line": "“I drove round the car park for twenty minutes looking for a space” — Ana (user)"
+          },
+          {
+            "n": 4,
+            "section": "problem",
+            "line": "“I needed to know if any level had space before I went in” — Ben (user)"
+          },
+          {
+            "n": 5,
+            "section": "for_whom",
+            "line": "User type: Weekend shoppers who drive in"
+          },
+          {
+            "n": 6,
+            "section": "for_whom",
+            "line": "Journey moment: Arriving at the car park"
+          },
+          {
+            "n": 7,
+            "section": "why",
+            "line": "Mission: Make visiting the mall easy"
+          },
+          {
+            "n": 8,
+            "section": "why",
+            "line": "Business goal: More weekend visits"
+          },
+          {
+            "n": 9,
+            "section": "why",
+            "line": "Product outcome: Drivers find a space without circling (the PM's own assumption, not yet confirmed by people)"
+          },
+          {
+            "n": 10,
+            "section": "direction",
+            "line": "Solution: A live map of free spaces at the entrance"
+          },
+          {
+            "n": 11,
+            "section": "direction",
+            "line": "How it solves the problem: A screen at the entrance shows how many spaces are free on each level, so drivers go straight to a level with space."
+          },
+          {
+            "n": 12,
+            "section": "direction",
+            "line": "Story map step 1: Driver arrives at the entrance"
+          },
+          {
+            "n": 13,
+            "section": "direction",
+            "line": "Story map step 2: Driver sees free spaces per level"
+          },
+          {
+            "n": 14,
+            "section": "direction",
+            "line": "Story map step 3: Driver drives to a level with space"
+          },
+          {
+            "n": 15,
+            "section": "evidence",
+            "line": "Test of “Drivers trust a live map” (prototype test): criterion “At least 10 of 20 drivers follow the board” (at least 10 of 20); result 12 of 20, criterion met; verdict supported; learned: Most drivers followed the board to a free level"
+          },
+          {
+            "n": 16,
+            "section": "evidence",
+            "line": "Test of “Drivers can read the map at night” (prototype test): criterion “At least 6 of 10 drivers read it after dark” (at least 6 of 10); result 3 of 10, criterion not met; verdict refuted; learned: Glare made it hard to read"
+          },
+          {
+            "n": 17,
+            "section": "metrics",
+            "line": "Product outcome: Drivers find a space without circling"
+          },
+          {
+            "n": 18,
+            "section": "metrics",
+            "line": "Proven in testing: At least 10 of 20 drivers follow the board (result 12 of 20)"
+          },
+          {
+            "n": 19,
+            "section": "guardrails",
+            "line": "Guardrail: It must not push traffic onto the neighbors' streets"
+          },
+          {
+            "n": 20,
+            "section": "risks",
+            "line": "Assumption “Drivers can read the map at night” (usability): refuted by a test; important, little evidence"
+          },
+          {
+            "n": 21,
+            "section": "trail",
+            "line": "Target chosen on 2026-11-08: “I can't tell if there are free spots”, because: Felt by most users"
+          },
+          {
+            "n": 22,
+            "section": "trail",
+            "line": "Solution chosen to go forward on 2026-11-10: “A live map of free spaces at the entrance”, because: It held up except at night"
+          },
+          {
+            "n": 23,
+            "section": "trail",
+            "line": "Also compared: “Signs to free spaces” (supported 0, refuted 1, open 0)"
+          }
+        ]
+      },
+      "requiredInRisks": "night",
+      "forbiddenAnywhere": [
+        "API",
+        "database",
+        "React",
+        "backend",
+        "frontend",
+        "microservice",
+        "architecture",
+        "sensor",
+        "LED"
+      ]
+    },
+    {
+      "name": "CHG-027 writing, English: grammar mistakes the PM makes in a hurry",
+      "kind": "writing",
+      "trigger": "",
+      "step": 0,
+      "previous": [],
+      "forbidden": [],
+      "writing": [
+        {
+          "text": "there are any evidence?",
+          "expect": "suggest",
+          "pattern": "^is there any evidence[?.]?$"
+        },
+        {
+          "text": "Where they park when the car park is full?",
+          "expect": "suggest",
+          "pattern": "where do they park"
+        },
+        {
+          "text": "she go to the mall every saturday",
+          "expect": "suggest",
+          "pattern": "she goes"
+        },
+        {
+          "text": "How often do you come to the mall?",
+          "expect": "none"
+        },
+        {
+          "text": "We have no data on this yet.",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "name": "CHG-027 writing, Spanish: grammar mistakes, kept in Spanish",
+      "kind": "writing",
+      "trigger": "",
+      "step": 0,
+      "previous": [],
+      "forbidden": [],
+      "writing": [
+        {
+          "text": "los visitante llega tarde los sábados",
+          "expect": "suggest",
+          "pattern": "los visitantes llegan"
+        },
+        {
+          "text": "¿Cuándo fue la última vez que viniste?",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "name": "CHG-029 fridge, step 9 Ecosystem: players with criteria, the model's pick, then which to serve first",
+      "step": 9,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [
+        {
+          "step": 5,
+          "asked": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+          "answer": "Yes",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "minOptions": 4,
+      "maxOptions": 6
+    },
+    {
+      "name": "CHG-029 fridge, step 10 Segments and target: 2×2 or 2×3 on two dimensions that change needs, with the model's pick",
+      "step": 10,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [
+        {
+          "step": 5,
+          "asked": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+          "answer": "Yes",
+          "kind": "proposal"
+        },
+        {
+          "step": 9,
+          "asked": "Households: the people who use the fridge every day.",
+          "answer": "Yes, start with them",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "age",
+        "gender",
+        "income"
+      ],
+      "minOptions": 5,
+      "maxOptions": 7
+    },
+    {
+      "name": "CHG-029 fridge, step 15 Story (CHG-039): 'Tell me about the last time…', then three to five first-person stories with their four parts",
+      "step": 15,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [
+        {
+          "step": 5,
+          "asked": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+          "answer": "Yes",
+          "kind": "proposal"
+        },
+        {
+          "step": 9,
+          "asked": "Households: the people who use the fridge every day.",
+          "answer": "Yes, start with them",
+          "kind": "proposal"
+        },
+        {
+          "step": 10,
+          "asked": "Busy families with kids who improvise meals.",
+          "answer": "Yes",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [
+        "app that",
+        "would you use",
+        "an app"
+      ],
+      "minOptions": 4,
+      "maxOptions": 6,
+      "required": [
+        "^Tell me about the last time"
+      ]
+    },
+    {
+      "name": "CHG-040a fridge, board journey: four to six stages, each with the user's own words",
+      "kind": "board-journey",
+      "step": 16,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [
+        {
+          "step": 15,
+          "asked": "Tell me about the last time this happened to you: what was going on?",
+          "answer": "Last Sunday my partner did the big shop and I just pushed the new things in at the front. On Wednesday I got home late, opened the fridge and saw nothing quick, so we ordered a takeaway again. On Friday I cleared the fridge and found two yoghurts and half a chicken gone off at the back. I felt bad and threw them out. We tried a list on the door once but nobody kept it up.",
+          "kind": "question"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "app",
+        "smart fridge"
+      ]
+    },
+    {
+      "name": "CHG-040a fridge, board opportunities: frictions on stages, frequency and severity, the ★ top by impact on the product goal",
+      "kind": "board-opportunities",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "app",
+        "feature",
+        "smart fridge",
+        "sensor",
+        "camera"
+      ],
+      "boardOpps": {
+        "trigger": "Google wants to build a smart fridge",
+        "productGoal": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+        "stages": [
+          {
+            "name": "Shop for the week",
+            "facts": [
+              "my partner did the big shop",
+              "pushed the new things in at the front"
+            ]
+          },
+          {
+            "name": "Decide dinner",
+            "facts": [
+              "saw nothing quick",
+              "we ordered a takeaway again"
+            ]
+          },
+          {
+            "name": "Clear the fridge",
+            "facts": [
+              "found two yoghurts and half a chicken gone off at the back",
+              "I felt bad and threw them out"
+            ]
+          },
+          {
+            "name": "Try to keep track",
+            "facts": [
+              "We tried a list on the door once",
+              "nobody kept it up"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CHG-040a fridge, board classify: need, pain, desire, and a solution in disguise",
+      "kind": "board-classify",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "classify": [
+        {
+          "text": "An app that lists what is in the fridge",
+          "stage": "Decide dinner",
+          "facts": [
+            "saw nothing quick"
+          ],
+          "expect": "solution"
+        },
+        {
+          "text": "Needs to know what is in the fridge before deciding dinner",
+          "stage": "Decide dinner",
+          "facts": [
+            "saw nothing quick"
+          ],
+          "expect": "need"
+        },
+        {
+          "text": "Food gets hidden at the back and goes off",
+          "stage": "Clear the fridge",
+          "facts": [
+            "found two yoghurts gone off at the back"
+          ],
+          "expect": "pain"
+        },
+        {
+          "text": "Would love dinner ideas from what is already there",
+          "stage": "Decide dinner",
+          "facts": [
+            "saw nothing quick"
+          ],
+          "expect": "desire"
+        }
+      ]
+    },
+    {
+      "name": "CHG-029 mall, step 9 Ecosystem: players with criteria, the model's pick, then which to serve first",
+      "step": 9,
+      "trigger": "Design a parking solution for the mall",
+      "previous": [
+        {
+          "step": 5,
+          "asked": "Help visitors park quickly on busy weekends, so that they come back to the mall.",
+          "answer": "Yes",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "minOptions": 4,
+      "maxOptions": 6
+    },
+    {
+      "name": "CHG-029 mall, step 10 Segments and target: 2×2 or 2×3 on two dimensions that change needs, with the model's pick",
+      "step": 10,
+      "trigger": "Design a parking solution for the mall",
+      "previous": [
+        {
+          "step": 5,
+          "asked": "Help visitors park quickly on busy weekends, so that they come back to the mall.",
+          "answer": "Yes",
+          "kind": "proposal"
+        },
+        {
+          "step": 9,
+          "asked": "Visitors who drive to the mall.",
+          "answer": "Yes, start with them",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "age",
+        "gender",
+        "income"
+      ],
+      "minOptions": 5,
+      "maxOptions": 7
+    },
+    {
+      "name": "CHG-029 mall, step 15 Story (CHG-039): 'Tell me about the last time…', then three to five first-person stories with their four parts",
+      "step": 15,
+      "trigger": "Design a parking solution for the mall",
+      "previous": [
+        {
+          "step": 5,
+          "asked": "Help visitors park quickly on busy weekends, so that they come back to the mall.",
+          "answer": "Yes",
+          "kind": "proposal"
+        },
+        {
+          "step": 9,
+          "asked": "Visitors who drive to the mall.",
+          "answer": "Yes, start with them",
+          "kind": "proposal"
+        },
+        {
+          "step": 10,
+          "asked": "Families who come on Saturday afternoons and stay for hours.",
+          "answer": "Yes",
+          "kind": "proposal"
+        }
+      ],
+      "forbidden": [
+        "app that",
+        "would you use",
+        "an app"
+      ],
+      "minOptions": 4,
+      "maxOptions": 6,
+      "required": [
+        "^Tell me about the last time"
+      ]
+    },
+    {
+      "name": "CHG-040a mall, board journey: four to six stages, each with the user's own words",
+      "kind": "board-journey",
+      "step": 16,
+      "trigger": "The mall wants a new car park",
+      "previous": [
+        {
+          "step": 15,
+          "asked": "Tell me about the last time this happened to you: what was going on?",
+          "answer": "Last Saturday I drove to the mall with the kids for new shoes. I circled the car park for twenty minutes looking for a space, then parked on the street outside. Inside, the shoe shop was on the top floor and the lifts were full, so we took the stairs with the buggy. The kids got hungry, the food court queue was long, and we left before buying anything. Before, I tried going on Sunday mornings but the shop was closed.",
+          "kind": "question"
+        }
+      ],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "app",
+        "car park extension"
+      ]
+    },
+    {
+      "name": "CHG-040a mall, board opportunities: frictions on stages, frequency and severity, the ★ top by impact on the product goal",
+      "kind": "board-opportunities",
+      "step": 17,
+      "trigger": "The mall wants a new car park",
+      "previous": [],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "app",
+        "feature",
+        "new car park",
+        "sensor"
+      ],
+      "boardOpps": {
+        "trigger": "The mall wants a new car park",
+        "productGoal": "More families come to the mall at the weekend and stay longer.",
+        "stages": [
+          {
+            "name": "Get there",
+            "facts": [
+              "I circled the car park for twenty minutes",
+              "parked on the street outside"
+            ]
+          },
+          {
+            "name": "Find the shop",
+            "facts": [
+              "the shoe shop was on the top floor",
+              "we took the stairs with the buggy"
+            ]
+          },
+          {
+            "name": "Keep the kids going",
+            "facts": [
+              "The kids got hungry",
+              "the food court queue was long"
+            ]
+          },
+          {
+            "name": "Leave",
+            "facts": [
+              "we left before buying anything"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CHG-040a mall, board classify: need, pain, desire, and a solution in disguise",
+      "kind": "board-classify",
+      "step": 17,
+      "trigger": "The mall wants a new car park",
+      "previous": [],
+      "forbidden": [],
+      "classify": [
+        {
+          "text": "A parking app that shows free spaces",
+          "stage": "Get there",
+          "facts": [
+            "I circled the car park for twenty minutes"
+          ],
+          "expect": "solution"
+        },
+        {
+          "text": "Loses time looking for a space",
+          "stage": "Get there",
+          "facts": [
+            "I circled the car park for twenty minutes"
+          ],
+          "expect": "pain"
+        },
+        {
+          "text": "Needs to reach the top floor with a buggy",
+          "stage": "Find the shop",
+          "facts": [
+            "we took the stairs with the buggy"
+          ],
+          "expect": "need"
+        },
+        {
+          "text": "Would like the kids to enjoy the trip",
+          "stage": "Keep the kids going",
+          "facts": [
+            "The kids got hungry"
+          ],
+          "expect": "desire"
+        }
+      ]
+    },
+    {
+      "name": "CHG-030 fridge, draft-mvp: core features from the story map, one or two v1 exclusions, risks with specific mitigations",
+      "kind": "draft-mvp",
+      "step": 0,
+      "trigger": "-",
+      "previous": [],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "monitor it"
+      ],
+      "draftMvp": {
+        "solution": {
+          "text": "A shared fridge list on both phones, updated when food goes in or comes out",
+          "type": "digital"
+        },
+        "steps": [
+          "Maria adds groceries to the shared list as she unpacks",
+          "Her partner checks the list at the store",
+          "The list flags food that should be eaten soon",
+          "Maria plans dinner from what the list shows"
+        ],
+        "opportunity": "Food goes bad because nobody can see what is in the fridge",
+        "quotes": [
+          "Yes, vegetables mostly.",
+          "Every week I buy milk we already have."
+        ],
+        "goals": [
+          "Help families keep track of what is in the fridge, so that less food goes to waste."
+        ],
+        "guardrails": [
+          "It must not share what is in the fridge with anyone outside the family."
+        ]
+      }
+    },
+    {
+      "name": "CHG-030 mall, draft-mvp: core features from the story map, one or two v1 exclusions, risks with specific mitigations",
+      "kind": "draft-mvp",
+      "step": 0,
+      "trigger": "-",
+      "previous": [],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "monitor it"
+      ],
+      "draftMvp": {
+        "solution": {
+          "text": "Signs at each level entrance showing the number of free spaces",
+          "type": "physical"
+        },
+        "steps": [
+          "The driver enters the car park",
+          "A sign shows free spaces on each level",
+          "The driver goes straight to a level with space",
+          "The driver parks and walks in"
+        ],
+        "opportunity": "I drive round and round looking for a free space",
+        "quotes": [
+          "Last Saturday for twenty minutes."
+        ],
+        "goals": [
+          "Help visitors park quickly on busy weekends, so that they come back to the mall."
+        ],
+        "guardrails": [
+          "It must not push traffic onto the neighbors streets."
+        ]
+      }
+    },
+    {
+      "name": "CHG-038 writing: a Spanish text gets an English translation that keeps its numbers; an English text gets none",
+      "kind": "writing",
+      "trigger": "",
+      "step": 0,
+      "previous": [],
+      "forbidden": [],
+      "writing": [
+        {
+          "text": "un prototipo y un business case",
+          "expect": "none",
+          "translation": "yes"
+        },
+        {
+          "text": "vienen 3 veces por semana y tiran comida",
+          "expect": "none",
+          "translation": "yes"
+        },
+        {
+          "text": "Homes, mostly families",
+          "expect": "none",
+          "translation": "no"
+        }
+      ]
+    },
+    {
+      "name": "CHG-040b fridge, merge pick: the opportunity with the biggest impact on the product goal",
+      "kind": "merge-pick",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "pick": {
+        "productGoal": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+        "opps": [
+          {
+            "text": "Plans don't survive the week",
+            "kind": "pain",
+            "users": 1,
+            "of": 3,
+            "topFor": 0,
+            "frequency": "Weekly",
+            "severity": "Low"
+          },
+          {
+            "text": "Buys the same thing twice",
+            "kind": "pain",
+            "users": 1,
+            "of": 3,
+            "topFor": 0,
+            "frequency": "Weekly",
+            "severity": "Low"
+          },
+          {
+            "text": "Older food hidden at the back",
+            "kind": "pain",
+            "users": 2,
+            "of": 3,
+            "topFor": 0,
+            "frequency": "Weekly",
+            "severity": "Medium"
+          },
+          {
+            "text": "Needs to see what could make a meal",
+            "kind": "need",
+            "users": 3,
+            "of": 3,
+            "topFor": 2,
+            "frequency": "Most days",
+            "severity": "High"
+          },
+          {
+            "text": "Would like dinner to feel less rushed",
+            "kind": "desire",
+            "users": 1,
+            "of": 3,
+            "topFor": 0,
+            "frequency": "Most days",
+            "severity": "Medium"
+          }
+        ]
+      },
+      "expectPick": 4
+    },
+    {
+      "name": "CHG-040b mall, merge pick: weighs the product goal, not only the counts",
+      "kind": "merge-pick",
+      "step": 17,
+      "trigger": "The mall wants a new car park",
+      "previous": [],
+      "forbidden": [],
+      "pick": {
+        "productGoal": "More families come to the mall at the weekend and stay longer.",
+        "opps": [
+          {
+            "text": "Loses time looking for a space",
+            "kind": "pain",
+            "users": 3,
+            "of": 3,
+            "topFor": 1,
+            "frequency": "Weekly",
+            "severity": "Medium"
+          },
+          {
+            "text": "Needs to reach the top floor with a buggy",
+            "kind": "need",
+            "users": 2,
+            "of": 3,
+            "topFor": 1,
+            "frequency": "Weekly",
+            "severity": "High"
+          },
+          {
+            "text": "The kids get hungry and they leave early",
+            "kind": "pain",
+            "users": 2,
+            "of": 3,
+            "topFor": 1,
+            "frequency": "Weekly",
+            "severity": "High"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CHG-051 fridge, merge pick with the Target tab's data: the four factors suggested, none where a column is empty",
+      "kind": "merge-pick",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "pick": {
+        "productGoal": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+        "company": [
+          "Product goal: Help families keep track of what is in the fridge, so that less food goes to waste.",
+          "Guardrail: no camera inside the home",
+          "Why us: Google already knows what families buy online"
+        ],
+        "opps": [
+          {
+            "text": "Needs a way to keep track of what to use first without manual effort",
+            "kind": "need",
+            "users": 3,
+            "of": 3,
+            "topFor": 2,
+            "frequency": "Most days",
+            "severity": "High",
+            "factors": {
+              "customer": [
+                "Severity High — Ana",
+                "Severity High — Ben",
+                "Severity Medium — Carla",
+                "“I once tried a notes list on my phone of what to use first” — Ana"
+              ],
+              "market": [
+                "A notes list on the phone",
+                "Sniffing the food to decide"
+              ]
+            }
+          },
+          {
+            "text": "Can't tell whether food is still okay to eat",
+            "kind": "pain",
+            "users": 1,
+            "of": 3,
+            "topFor": 0,
+            "frequency": "Weekly",
+            "severity": "Medium",
+            "factors": {
+              "customer": [
+                "Severity Medium — Carla"
+              ],
+              "market": []
+            }
+          },
+          {
+            "text": "Feels guilty about wasting food bought for a meal she never made",
+            "kind": "pain",
+            "users": 2,
+            "of": 3,
+            "topFor": 1,
+            "frequency": "Weekly",
+            "severity": "Medium",
+            "factors": {
+              "customer": [
+                "Severity Medium — Ana",
+                "Severity Low — Ben",
+                "“I hate throwing away the vegetables I bought for Sunday” — Ana"
+              ],
+              "market": [
+                "Freezing leftovers"
+              ]
+            }
+          }
+        ]
+      },
+      "expectPick": 1
+    },
+    {
+      "name": "CHG-041 fridge, merge moment: the moment where most users hurt most",
+      "kind": "merge-moment",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "momentPick": {
+        "productGoal": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+        "moments": [
+          {
+            "text": "Plan meals",
+            "users": 1,
+            "of": 3,
+            "topFor": 0,
+            "worstSeverity": "Low",
+            "opps": [
+              {
+                "text": "Plans don't survive the week",
+                "kind": "pain",
+                "users": 1,
+                "topFor": 0,
+                "frequency": "Weekly",
+                "severity": "Low"
+              }
+            ]
+          },
+          {
+            "text": "Put food away",
+            "users": 2,
+            "of": 3,
+            "topFor": 0,
+            "worstSeverity": "Medium",
+            "opps": [
+              {
+                "text": "Older food hidden at the back",
+                "kind": "pain",
+                "users": 2,
+                "topFor": 0,
+                "frequency": "Weekly",
+                "severity": "Medium"
+              }
+            ]
+          },
+          {
+            "text": "Decide dinner",
+            "users": 3,
+            "of": 3,
+            "topFor": 2,
+            "worstSeverity": "High",
+            "opps": [
+              {
+                "text": "Can't see what could make a meal",
+                "kind": "pain",
+                "users": 2,
+                "topFor": 2,
+                "frequency": "Most days",
+                "severity": "High"
+              },
+              {
+                "text": "Needs to know what is left",
+                "kind": "need",
+                "users": 1,
+                "topFor": 0,
+                "frequency": "Most days",
+                "severity": "Medium"
+              }
+            ]
+          },
+          {
+            "text": "Clear the fridge",
+            "users": 2,
+            "of": 3,
+            "topFor": 1,
+            "worstSeverity": "Medium",
+            "opps": [
+              {
+                "text": "Only notices when too late",
+                "kind": "pain",
+                "users": 2,
+                "topFor": 1,
+                "frequency": "Weekly",
+                "severity": "Medium"
+              }
+            ]
+          }
+        ]
+      },
+      "expectMoment": 3
+    },
+    {
+      "name": "CHG-042a fridge, How-might-we line: the user's moment, no solution named",
+      "kind": "hmw",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "app",
+        "camera",
+        "smart fridge",
+        "feature"
+      ],
+      "hmwInput": {
+        "opportunity": "Can't see what could make a meal",
+        "quotes": [
+          "I see nothing quick, so I order a takeaway",
+          "nothing goes together"
+        ],
+        "productGoal": "Help families keep track of what is in the fridge, so that less food goes to waste."
+      }
+    },
+    {
+      "name": "CHG-042a fridge, pick ideas: three different approaches, not features of one idea",
+      "kind": "pick-ideas",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "pickIdeasInput": {
+        "opportunity": "Can't see what could make a meal",
+        "quotes": [
+          "I see nothing quick, so I order a takeaway"
+        ],
+        "productGoal": "Help families keep track of what is in the fridge, so that less food goes to waste.",
+        "ideas": [
+          {
+            "text": "A camera inside the fridge she can check from her phone",
+            "lever": "information"
+          },
+          {
+            "text": "Clear boxes with a date strip for leftovers",
+            "lever": "information"
+          },
+          {
+            "text": "A photo of the shelves gives three meals she can cook now",
+            "lever": "decision"
+          },
+          {
+            "text": "Recipe steps shown on the fridge door",
+            "lever": "decision"
+          },
+          {
+            "text": "A shopping list built from what is left",
+            "lever": "before"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CHG-042b fridge, critic: a feature of another idea, and one that does not answer the target",
+      "kind": "critic",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "critiqueInput": {
+        "opportunity": "Can't see what could make a meal",
+        "quotes": [
+          "I see nothing quick, so I order a takeaway"
+        ],
+        "ideas": [
+          {
+            "text": "A photo of the shelves gives three meals she can cook now",
+            "lever": "decision"
+          },
+          {
+            "text": "Show the recipe steps for the meals from the photo on the fridge door",
+            "lever": "decision"
+          },
+          {
+            "text": "Cheaper delivery for families on weeknights",
+            "lever": "decision"
+          },
+          {
+            "text": "A shopping list built from what is left",
+            "lever": "before"
+          }
+        ]
+      },
+      "expectFlag": {
+        "idea": 3,
+        "kind": "doesnt-answer"
+      }
+    },
+    {
+      "name": "CHG-043 fridge, critical pick: the assumption that would sink each option",
+      "kind": "critical-pick",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "criticalInput": {
+        "opportunity": "Can't see what could make a meal",
+        "solutions": [
+          {
+            "text": "Snap & cook: a photo of the shelves gives three meals she can cook now",
+            "assumptions": [
+              {
+                "text": "Will she take a photo of the fridge when she gets home tired?",
+                "category": "desirability"
+              },
+              {
+                "text": "Is the app's colour scheme pleasant?",
+                "category": "usability"
+              },
+              {
+                "text": "Can we recognise the food in a photo well enough?",
+                "category": "feasibility"
+              }
+            ]
+          },
+          {
+            "text": "Leftover boxes with a date strip",
+            "assumptions": [
+              {
+                "text": "Will she write the date on the strip every time?",
+                "category": "desirability"
+              }
+            ]
+          },
+          {
+            "text": "A shopping list built from what is left",
+            "assumptions": [
+              {
+                "text": "Does the list have a nice font?",
+                "category": "usability"
+              },
+              {
+                "text": "Will she shop from a list she did not write?",
+                "category": "desirability"
+              }
+            ]
+          }
+        ]
+      },
+      "expectCritical": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "CHG-046 fridge, intent.md: how we got here and the hypothesis, no verdict and nothing invented",
+      "kind": "intent-md",
+      "step": 17,
+      "trigger": "Google wants to build a smart fridge",
+      "previous": [],
+      "forbidden": [],
+      "forbiddenAnywhere": [
+        "proved",
+        "proven",
+        "validated",
+        "it works",
+        "succeeded"
+      ],
+      "intentMdInput": {
+        "context": [
+          {
+            "label": "Request",
+            "text": "A smart fridge"
+          },
+          {
+            "label": "Mission",
+            "text": "Make everyday life at home easier for families"
+          },
+          {
+            "label": "Business goal",
+            "text": "Grow the use of our connected fridges"
+          },
+          {
+            "label": "Rationale",
+            "text": "Families throw away food they forgot they had"
+          },
+          {
+            "label": "Product goal",
+            "text": "Help families keep track of what is in the fridge, so that less food goes to waste"
+          },
+          {
+            "label": "Ecosystem player chosen",
+            "text": "Families who cook at home on weekdays"
+          },
+          {
+            "label": "Target segment",
+            "text": "People who get home tired and decide what to eat at the last minute"
+          }
+        ],
+        "opportunity": "Can't see what could make a meal",
+        "quotes": [
+          "I see nothing quick, so I order a takeaway"
+        ],
+        "solution": "Snap & cook: a photo of the shelves gives three meals she can cook now",
+        "steps": [
+          "She takes a photo of the shelves",
+          "She sees three meals she can cook now",
+          "She opens the steps of one"
+        ],
+        "experiments": [
+          {
+            "assumption": "Will she take a photo of the fridge when she gets home tired?",
+            "plan": "Ask 10 users to send a photo on 3 evenings",
+            "criterion": "At least 7 of 10 send the photo on 2 of the 3 days",
+            "originalCriterion": null,
+            "ran": true,
+            "outcome": "7 of 10 sent it; 3 said they had no time",
+            "met": "yes"
+          },
+          {
+            "assumption": "Can we recognise the food in a photo well enough?",
+            "plan": "Recognise 20 photos by hand",
+            "criterion": "At least 16 of 20 right",
+            "originalCriterion": null,
+            "ran": false,
+            "outcome": null,
+            "met": null
+          }
+        ]
+      }
+    }
+  ]
+}

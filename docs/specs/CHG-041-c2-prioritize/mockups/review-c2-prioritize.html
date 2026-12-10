@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-041 mockup: C2 Prioritize</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>
+.g{display:grid;grid-template-columns:62px repeat(4,minmax(128px,1fr));gap:5px;align-items:start;min-width:610px}
+.sum{background:#f4f5f7;border:1px solid #dcdde0;border-radius:6px;padding:6px;font-size:11px;line-height:1.6}
+</style></head>
+<body>
+<h1>CHG-041 · C2 Prioritize the opportunities</h1>
+<p class="sub">Siblings only, in two rounds. Round 1 on the consolidated board (which moment); round 2 inside the chosen moment (which pain). No score.</p>
+
+<h2>Round 1 · Which moment? (on the board)</h2>
+<div class="panel">
+<div class="bar"><span class="done">✓ C1 The wall</span><span class="now">C2 Target</span><span>C3 Options</span><span>C4 Assumptions</span><span>C5 MVP</span></div>
+<p class="muted" style="margin:0 0 10px">Shared households who improvise · Ana, Ben, Carla · Outcome: less food wasted at home</p>
+<div class="g">
+<div class="lbl">Stage</div>
+<div class="stage">Shop for the week</div><div class="stage">Put food away</div><div class="stage pickout">Decide dinner</div><div class="stage">Clear the fridge</div>
+<div class="lbl">They said</div>
+<div class="col"><div class="fact">Buys from a list on Sunday <span class="who">— Ana</span></div><div class="fact">Grabs food on the way home <span class="who">— Ben</span></div><div class="fact">Big shop on Saturday <span class="who">— Carla</span></div></div>
+<div class="col"><div class="fact">New things go at the front <span class="who">— Ana, Carla</span></div><div class="fact">Leftovers in boxes at the back <span class="who">— Carla</span></div></div>
+<div class="col"><div class="fact">Sees nothing quick <span class="who">— Ana, Ben</span></div><div class="fact">Too tired to cook <span class="who">— Ana</span></div><div class="fact">Plans three dinners, plans change <span class="who">— Carla</span></div></div>
+<div class="col"><div class="fact">Finds food gone off <span class="who">— all 3</span></div><div class="fact">Throws it out, feels bad <span class="who">— Ana</span></div></div>
+<div class="lbl">Pain</div>
+<div class="col"><div class="pain">Buys the same thing twice<div class="small">2 of 3 · Ben, Carla</div></div></div>
+<div class="col"><div class="pain">Older food hidden at the back<div class="small">2 of 3 · Ana, Carla</div></div></div>
+<div class="col"><div class="pain top">Can't see what could make a meal<div class="small">2 of 3 · top for 2</div></div><div class="pain">Cooking takes too long after work<div class="small">1 of 3 · Ana</div></div><div class="pain">Plans don't survive the week<div class="small">1 of 3 · Carla</div></div></div>
+<div class="col"><div class="pain">Only notices when it's too late<div class="small">3 of 3 · top for 1</div></div></div>
+<div class="lbl" style="font-weight:600;color:#1f2328">Moment</div>
+<div class="sum">1 pain<br>Users with a pain: <b>2 of 3</b><br>Top pain for: <b>0 users</b><br>Worst severity: <b>Medium</b><div style="margin-top:4px"><button>Choose as target</button></div></div>
+<div class="sum">1 pain<br>Users with a pain: <b>2 of 3</b><br>Top pain for: <b>0 users</b><br>Worst severity: <b>Medium</b><div style="margin-top:4px"><button>Choose as target</button></div></div>
+<div class="sum pickout">3 pains<br>Users with a pain: <b>3 of 3</b><br>Top pain for: <b>2 users</b><br>Worst severity: <b>High</b><div style="margin-top:4px"><span class="chip pick">Model's pick</span> <span class="why">Why?</span></div><div style="margin-top:4px"><button>Choose as target</button></div></div>
+<div class="sum">1 pain<br>Users with a pain: <b>3 of 3</b><br>Top pain for: <b>1 user</b><br>Worst severity: <b>High</b><div style="margin-top:4px"><button>Choose as target</button></div></div>
+</div>
+<p class="small muted">Every column has the same button. Choosing a moment opens round 2; with one pain, round 2 just confirms it.</p>
+</div>
+
+<h2>Round 2 · Inside "Decide dinner": pick one pain</h2>
+<div class="panel">
+<p class="muted" style="margin:0 0 8px">← Round 1: moments · Tick one; ticking another unticks the first. Mark each factor High, Medium or Low. "?" = no data in the tree.</p>
+<table style="min-width:720px">
+<thead><tr><th style="width:28px"></th><th style="width:22%">Opportunity</th><th>Size</th><th>Customer</th><th>Market</th><th>Company</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" checked aria-label="Pick"></td><td><div class="pain" style="height:auto">Can't see what could make a meal</div><span class="chip pick">Model's pick</span> <span class="why">Why?</span></td>
+<td class="muted">2 of 3 users · top pain for 2 · most days<br><select aria-label="Size"><option>High</option><option>Medium</option><option>Low</option></select></td>
+<td class="muted">Severity: High — Ana · High — Ben<br>"I open it and see nothing quick" — Ana<br><select aria-label="Customer"><option>High</option></select></td>
+<td class="muted">What they use today: a delivery app — Ana, Ben<br><select aria-label="Market"><option>Medium</option></select></td>
+<td class="muted">Product goal: less waste · Why us: Lens can see what's inside<br><select aria-label="Company"><option>High</option></select></td></tr>
+<tr><td><input type="checkbox" aria-label="Pick"></td><td><div class="pain" style="height:auto">Cooking takes too long after work</div></td>
+<td class="muted">1 of 3 users · most days<br><select aria-label="Size"><option>Low</option></select></td>
+<td class="muted">Severity: Medium — Ana<br>"I'm too tired to cook" — Ana<br><select aria-label="Customer"><option>Medium</option></select></td>
+<td class="muted">What they use today: a delivery app — Ana<br><select aria-label="Market"><option>Low</option></select></td>
+<td class="muted">Product goal: less waste, indirectly<br><select aria-label="Company"><option>Low</option></select></td></tr>
+<tr><td><input type="checkbox" aria-label="Pick"></td><td><div class="pain" style="height:auto">Plans don't survive the week</div></td>
+<td class="muted">1 of 3 users · weekly<br><select aria-label="Size"><option>Low</option></select></td>
+<td class="muted">Severity: Medium — Carla<br>"I plan three dinners, then plans change" — Carla<br><select aria-label="Customer"><option>Medium</option></select></td>
+<td class="muted">What they use today: a paper plan on the fridge — Carla<br><select aria-label="Market"><option>Medium</option></select></td>
+<td class="muted">Why us: Google Calendar holds the week<br><select aria-label="Company"><option>Medium</option></select></td></tr>
+</tbody></table>
+
+<div class="box" style="margin-top:12px">
+<p style="margin:0 0 8px;font-weight:600">Confirm the target: Can't see what could make a meal</p>
+<p class="muted" style="margin:0 0 4px">Evidence: what users said (2 of 3 users)</p>
+<ul style="margin:0 0 10px;padding-left:18px;line-height:1.7"><li>"I open it and see nothing quick, so I order a takeaway." <span class="muted">— Ana</span></li><li>"Nothing in there goes together, so I give up." <span class="muted">— Ben</span></li></ul>
+<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><span class="muted">Why the trio chose it</span><span class="chip sug">suggested · edit it or clear it</span></div>
+<textarea rows="2" style="width:100%;box-sizing:border-box;font:inherit">Two of three users felt it first and most days; today's fix, a delivery app, adds to the waste; Lens can already see what's inside.</textarea>
+<div style="text-align:right;margin-top:8px"><button class="primary">Choose as target</button></div>
+</div>
+<p class="small muted">Nothing is ticked when the page opens (ticked here only to show the box). A pain no user told can't be chosen. The decision supersedes the previous one and stays in the log.</p>
+</div>
+</body></html>

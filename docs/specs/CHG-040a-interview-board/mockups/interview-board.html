@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-040a mockup: the interview board (steps 9 and 10, by the trio)</title>
+<title>CHG-040 mockup: the interview board (Block C, steps 9 to 11)</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #fbe9ef; color: #7a3a52; border: 1px dashed #c2577a; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>
+.g{display:grid;grid-template-columns:70px repeat(4,minmax(130px,1fr));gap:6px;align-items:start;min-width:620px}
+.out { background:#fbeaf0; color:#7a4a5a; border:1px dashed #c9708f; border-radius:4px; padding:6px; height:86px; box-sizing:border-box; overflow:hidden; }
+.pain { height:86px !important; position:relative; }
+.out { position:relative; }
+.br { position:absolute; right:4px; bottom:4px; display:flex; gap:3px; flex-wrap:wrap; justify-content:flex-end; font-size:10px; }
+.warnsol { font-size:10px; color:#633806; background:#faeeda; border-radius:4px; padding:0 4px; }
+.add { border:1px dashed #c9708f; color:#993556; background:#fff; border-radius:4px; text-align:center; padding:2px; }
+.mw { font-size:10px; }
+.ai { background:#0f6e56 !important; display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:#5b3fd6; box-shadow:0 0 0 1.5px #fff, 0 0 0 2.5px #08392d; cursor:help; vertical-align:middle; flex:none; }
+.kind { display:inline-block; border-radius:6px; padding:0 5px; font-size:10px; background:#fff; border:1px solid #993556; color:#993556; }
+.kind.sel { background:#993556; color:#fff; }
+.k-need { background:#cfe3fa; color:#0c3d73; border-color:#5b8fd0; }
+.k-pain { background:#c62f4a; color:#fff; border-color:#8e1d33; }
+.k-desire { background:#cdebd3; color:#145a26; border-color:#4f9e62; }
+.k-solution { background:#faeeda; color:#633806; border-color:#c27c0e; }
+.kinds .kind { cursor:pointer; }
+.undec { background:#fff; color:#4b1528; border:1px dashed #993556; border-radius:4px; padding:6px; height:66px; box-sizing:border-box; overflow:hidden; }
+.warnfact { outline:2px dashed #c27c0e; }
+.acts button { font-size:11px; padding:1px 6px; }
+</style></head>
+<body>
+<h1>CHG-040a · The interview board (Block C, steps 9–10, by the trio)</h1>
+<p class="sub">Static mockup with a made-up fridge example. The same board fills in: step 9 stages and facts; step 10 opportunities, frequency, severity and the ★ top, on one screen.</p>
+
+<div class="box" style="margin-bottom:14px"><b>The person icon</b> <span class="small muted">— on what the team wrote or changed; what the model proposed has no icon. It reads on every background:</span><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><span style="background:#fff;padding:6px 10px;border-radius:4px;border:1px solid #dcdde0;color:#1f2328">white <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></span><span style="background:#b5d4f4;padding:6px 10px;border-radius:4px;border:1px solid #dcdde0;color:#1f2328">stage <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></span><span style="background:#fac775;padding:6px 10px;border-radius:4px;border:1px solid #dcdde0;color:#1f2328">fact <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></span><span style="background:#f4c0d1;padding:6px 10px;border-radius:4px;border:1px solid #dcdde0;color:#1f2328">pain <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></span><span style="background:#fbeaf0;padding:6px 10px;border-radius:4px;border:1px solid #dcdde0;color:#1f2328">left out <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></span><span style="background:#2f5bd3;padding:6px 10px;border-radius:4px;border:1px solid #dcdde0;color:#fff">blue button <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></span><span style="background:#1f2328;padding:6px 10px;border-radius:4px;border:1px solid #dcdde0;color:#fff">dark mode <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></span></div></div>
+<div class="box" style="margin-bottom:14px"><b>Kind chips</b> <span class="small muted">— what each opportunity is:</span> <span class="kind k-need">need</span> <span class="kind k-pain">pain</span> <span class="kind k-desire">desire</span> <span class="kind k-solution">solution</span> <span class="small muted">(a solution cannot be ticked)</span></div>
+<h2>Step 9 · Journey: stages and what Ana said</h2>
+<div class="panel">
+<div class="bar"><span>Block C · the trio</span><span class="muted" style="background:none">Interview with <b>Ana</b> (mum of two, works full time):</span><span class="now">9 Journey</span><span>10 Opportunities</span></div>
+<p class="tip">🧭 The trio maps the moments of the story as the user lived them. Keep their words. <span class="small">The app proposes; the trio ticks or changes.</span></p>
+<div class="g">
+<div class="lbl">Stage</div>
+<div class="stage">1. Shop for the week</div><div class="stage">2. Put food away</div><div class="stage">3. Decide dinner</div><div class="stage">4. Clear the fridge</div>
+<div class="lbl">Ana said</div>
+<div class="fact">"I buy what the list says on Sunday"</div>
+<div class="fact">"New things go at the front"</div>
+<div class="col"><div class="fact">"I see nothing quick"</div><div class="fact">"So I order a takeaway"</div></div>
+<div class="col"><div class="fact">"Two yoghurts gone off"</div><div class="fact warnfact">"The kids never check dates" <span class="chip warn">⚠ Not in Ana's words</span> <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></div></div>
+</div>
+<p class="small muted">Facts are excerpts of Ana's answers at step 8, checked in code. A fact the trio types themselves is kept with the warning. Each post-it: edit · move to another stage · remove; "+ stage" and "+ fact" at the end of each row.</p>
+<div style="text-align:right"><button class="primary">Go on to opportunities →</button></div>
+</div>
+
+<h2>Step 10 · Opportunities and the ★ top (one screen) · when it opens</h2>
+<div class="panel">
+<div class="bar"><span>Block C · the trio</span><span class="muted" style="background:none">Interview with <b>Ana</b>:</span><span class="done">✓ 9 Journey</span><span class="now">10 Opportunities</span></div>
+<p class="tip">🧭 The team finds the opportunities in what the user told: needs, pains and desires, never solutions. Choose the one with the biggest impact on the product goal; don't score. <span class="small">The app proposes; the trio ticks or changes.</span></p>
+<div class="g">
+<div class="lbl">Stage</div>
+<div class="stage">1. Shop for the week</div><div class="stage">2. Put food away</div><div class="stage">3. Decide dinner</div><div class="stage">4. Clear the fridge</div>
+<div class="lbl">Ana said</div>
+<div class="fact">"I buy what the list says on Sunday"</div>
+<div class="fact">"New things go at the front"</div>
+<div class="col"><div class="fact">"I see nothing quick"</div><div class="fact">"So I order a takeaway"</div></div>
+<div class="col"><div class="fact">"Two yoghurts gone off"</div><div class="fact">"The kids never check dates"</div></div>
+<div class="lbl">Opps</div>
+<div class="col"><div class="add">+ opportunity</div></div>
+<div class="col"><div class="pain"><label><input type="checkbox"> Older food gets hidden at the back</label><div class="small">Weekly · Medium</div><div class="br"><span class="kind k-pain">pain</span> <span class="chip pick">Model would tick</span></div></div><div class="add">+ opportunity</div></div>
+<div class="col"><div class="pain"><label><input type="checkbox"> Can't see what could make a meal</label><div class="small">Most days · High</div><div class="br"><span class="kind k-pain">pain</span> <span class="chip pick">Model would tick · ★ top</span></div></div><div class="add">+ opportunity</div></div>
+<div class="col"><div class="pain"><label><input type="checkbox"> Feels guilty about waste</label><div class="small">Weekly · Low</div><div class="br"><span class="kind k-pain">pain</span></div></div><div class="pain"><label><input type="checkbox"> Doesn't know what has gone off</label><div class="small">Weekly · High</div><div class="br"><span class="kind k-pain">pain</span> <span class="chip pick">Model would tick</span></div></div><div class="add">+ opportunity</div></div>
+</div>
+<div class="box" style="margin-top:10px"><b>The model's advice</b> <span class="small muted">(a suggestion: nothing is ticked for you)</span>
+<div class="small" style="margin-top:4px"><span class="chip pick">Would tick 3: hidden food, no quick meal, what has gone off</span> <span class="chip pick">★ top: "Can't see what could make a meal" · also improves "Older food gets hidden"</span> <span class="why">Why?</span> Product goal: fewer takeaways on weeknights. Ana orders one when she "sees nothing quick", most days, so this moves the goal most; hidden food is part of the same cause. The guilt is a feeling about the food gone off, not a separate pain. <span class="muted">Could be wrong if: the waste at the weekly clear-out costs her more than dinners do.</span></div></div>
+<p class="small muted">All opportunities red, none ticked; the model gives each its kind (need, pain or desire). <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span> = written or changed by the team; no icon = proposed by the model. "+ pain" in each stage's column adds the trio's own opportunity, ticked; the model checks it is not a solution and classifies it as need, pain or desire (a click changes the chip). A click changes any kind chip. All chips sit at the post-it's bottom right.</p>
+<div style="text-align:right"><span class="small muted">Tick at least one and choose a ★ top</span> <button disabled>Finish this interview's board</button></div>
+</div>
+
+<h2>Step 10 · after the trio ticks and chooses</h2>
+<div class="panel">
+<div class="bar"><span>Block C · the trio</span><span class="muted" style="background:none">Interview with <b>Ana</b>:</span><span class="done">✓ 9 Journey</span><span class="now">10 Opportunities</span></div>
+<p class="tip">🧭 The team finds the opportunities in what the user told: needs, pains and desires, never solutions. Choose the one with the biggest impact on the product goal; don't score. <span class="small">The app proposes; the trio ticks or changes.</span></p>
+<div class="g">
+<div class="lbl">Stage</div>
+<div class="stage">1. Shop for the week</div><div class="stage">2. Put food away</div><div class="stage">3. Decide dinner</div><div class="stage">4. Clear the fridge</div>
+<div class="lbl">Ana said</div>
+<div class="fact">"I buy what the list says on Sunday"</div>
+<div class="fact">"New things go at the front"</div>
+<div class="col"><div class="fact">"I see nothing quick"</div><div class="fact">"So I order a takeaway"</div></div>
+<div class="col"><div class="fact">"Two yoghurts gone off"</div><div class="fact">"The kids never check dates"</div></div>
+<div class="lbl">Opps</div>
+<div class="col"><div class="pain"><label><input type="checkbox" checked> Wants to plan the week's meals in one go</label><div class="small muted">added by the trio</div><div class="br"><span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span> <span class="kind k-need" title="Classified by the model · click to change">need ▾</span></div></div><div class="add">+ opportunity</div></div>
+<div class="col"><div class="pain"><label><input type="checkbox" checked> Older food gets hidden at the back</label><div class="small">Weekly ▾ · Medium ▾</div><div class="br"><span class="kind k-pain">pain</span></div></div><div class="add">+ opportunity</div></div>
+<div class="col"><div class="pain top"><label><input type="checkbox" checked> Can't see what could make a meal</label><div class="small">Most days ▾ · High ▾ <span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span></div><div class="br"><span class="kind k-pain">pain</span> <span class="chip topc">★ top · also improves "Older food gets hidden"</span></div></div><div class="add">+ opportunity</div></div>
+<div class="col"><div class="out"><label><input type="checkbox"> Feels guilty about waste</label><div class="small">left out</div><div class="br"><span class="kind k-pain">pain</span></div></div><div class="pain"><label><input type="checkbox" checked> Doesn't know what has gone off</label><div class="small">Weekly ▾ · High ▾</div><div class="br"><span class="kind k-pain">pain</span></div></div><div class="out"><label title="A solution cannot be ticked"><input type="checkbox" disabled> An app that lists what's in the fridge</label><div class="warnsol">⚠ Sounds like a solution: it names a product. What need is behind it? Reword it to tick it.</div><div class="br"><span class="ai" role="img" aria-label="Written or changed by the team" title="Written or changed by the team"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#fff"/><path fill="#fff" d="M2.5 14.5c0-3.2 2.5-5.3 5.5-5.3s5.5 2.1 5.5 5.3z"/></svg></span> <span class="kind k-solution">solution</span></div></div><div class="add">+ opportunity</div></div>
+</div>
+<div class="box" style="margin-top:10px">
+<b>★ Top</b>: click ★ on a ticked need, pain or desire, the one with the biggest impact on the product goal. <span class="muted">Also improves:</span> <label><input type="checkbox" checked> Older food gets hidden at the back</label> <label><input type="checkbox"> Doesn't know what has gone off</label>
+</div>
+<div class="box" style="margin-top:10px"><b>The model's advice</b> <span class="small muted">(a suggestion: nothing is ticked for you)</span>
+<div class="small" style="margin-top:4px"><span class="chip pick">Would tick 3: hidden food, no quick meal, what has gone off</span> <span class="chip pick">★ top: "Can't see what could make a meal" · also improves "Older food gets hidden"</span> <span class="why">Why?</span> Product goal: fewer takeaways on weeknights. Ana orders one when she "sees nothing quick", most days, so this moves the goal most; hidden food is part of the same cause. The guilt is a feeling about the food gone off, not a separate pain. <span class="muted">Could be wrong if: the waste at the weekly clear-out costs her more than dinners do.</span></div></div>
+<p class="small muted">Ticked = validated, solid red · left out = lighter red with a dashed border (never grey). Left-out pains never reach the tree.</p>
+<div style="text-align:right;margin-top:10px"><button class="primary">Finish this interview's board</button></div>
+</div>
+</body></html>

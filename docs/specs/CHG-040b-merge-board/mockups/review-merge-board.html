@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-040 mockup: merge board and consolidated board</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>
+.g{display:grid;grid-template-columns:62px repeat(5,minmax(112px,1fr));gap:5px;align-items:start;min-width:680px}
+.g4{display:grid;grid-template-columns:62px repeat(4,minmax(128px,1fr));gap:5px;align-items:start;min-width:610px}
+.sep{border-top:3px solid #6a6f76;margin:10px 0 4px;padding-top:4px;font-weight:600;font-size:13px}
+.newc{background:#fff;color:#185fa5;border-radius:4px;padding:0 4px;font-size:10px;font-weight:400}
+</style></head>
+<body>
+<h1>CHG-040 · The merge board (two views) and the consolidated board</h1>
+<p class="sub">Before the merge is final, the PM checks it in two views. Then "Finish merge" gives the consolidated board (C1).</p>
+
+<h2>View 1 · By interview</h2>
+<div class="panel">
+<p class="small muted" style="margin:0 0 8px">Updated journey on top; one lane per user, separated by a thick line; discarded pains in grey, stacked under the kept pain of the same stage ("2×" = dropped in two interviews). Discards show only in this view.</p>
+<div class="g">
+<div class="lbl">Stage</div>
+<div class="stage">0. Plan meals <span class="newc">new</span></div><div class="stage">1. Shop for the week</div><div class="stage">2. Put food away</div><div class="stage">3. Decide dinner</div><div class="stage">4. Clear the fridge</div>
+</div>
+<div class="sep">Ana <span class="muted" style="font-weight:400">· mum of two, works full time</span></div>
+<div class="g">
+<div class="lbl">Said</div><div></div>
+<div class="fact">"I buy what the list says on Sunday"</div><div class="fact">"New things go at the front"</div><div class="fact">"I see nothing quick"</div><div class="fact">"Two yoghurts gone off"</div>
+<div class="lbl">Pain</div><div></div><div></div>
+<div class="pain">A · Older food hidden at the back<div class="small">Weekly · Medium</div></div>
+<div class="pain top">B · Can't see what could make a meal<div class="small">Most days · High <span class="chip topc">★ top</span></div></div>
+<div class="drop">Feels guilty about waste <span class="chip rep">2×</span></div>
+</div>
+<div class="sep">Ben <span class="muted" style="font-weight:400">· lives with two flatmates</span></div>
+<div class="g">
+<div class="lbl">Said</div><div></div>
+<div class="fact">"I grab food on the way home" <span class="small who">(his "Grab food after work" → Shop)</span></div><div></div><div class="fact">"Nothing goes together"</div><div class="fact">"I bin what smells"</div>
+<div class="lbl">Pain</div><div></div>
+<div class="pain">A · Buys the same thing twice<div class="small">Weekly · Low</div></div><div></div>
+<div class="pain top">B · Can't see what could make a meal<div class="small">Most days · High <span class="chip topc">★ top</span></div></div>
+<div class="col"><div class="pain">C · Only notices when too late<div class="small">Weekly · Medium</div></div><div class="drop">Feels guilty about waste <span class="chip rep">2×</span></div></div>
+</div>
+<div class="sep">Carla <span class="muted" style="font-weight:400">· cooks for a family of five</span></div>
+<div class="g">
+<div class="lbl">Said</div>
+<div class="fact">"I plan three dinners, then plans change"</div><div class="fact">"Big shop on Saturday"</div><div class="fact">"Leftovers go in boxes at the back"</div><div></div><div class="fact">"I find the boxes a week later"</div>
+<div class="lbl">Pain</div>
+<div class="pain">A · Plans don't survive the week<div class="small">Weekly · Low</div></div>
+<div class="drop">Shopping takes too long</div>
+<div class="pain">B · Older food hidden at the back<div class="small">Weekly · Medium</div></div><div></div>
+<div class="pain top">C · Only notices when too late<div class="small">Weekly · High <span class="chip topc">★ top</span></div></div>
+</div>
+<p class="small muted">The merge aligns stages named differently as a proposal the PM confirms. Every post-it has the same fixed size; a stacked one adds height to its own cell only.</p>
+</div>
+
+<h2>View 2 · Unified</h2>
+<div class="panel">
+<div class="g">
+<div class="lbl">Stage</div>
+<div class="stage">Plan meals</div><div class="stage">Shop for the week</div><div class="stage">Put food away</div><div class="stage">Decide dinner</div><div class="stage">Clear the fridge</div>
+<div class="lbl">They said</div>
+<div class="fact">Plans change <span class="who">— Carla</span></div>
+<div class="col"><div class="fact">Buys from a list <span class="who">— Ana</span></div><div class="fact">Buys on the way home <span class="who">— Ben</span></div></div>
+<div class="fact">Older food goes to the back <span class="who">— Ana, Carla</span></div>
+<div class="fact">Sees nothing that goes together <span class="who">— Ana, Ben</span></div>
+<div class="fact">Throws food out <span class="who">— all 3</span></div>
+<div class="lbl">Pain</div>
+<div class="pain">Plans don't survive the week<div class="small">1 of 3 users</div></div>
+<div class="pain">Buys the same thing twice<div class="small">1 of 3 users</div></div>
+<div class="pain">Older food hidden at the back<div class="small">2 of 3 users</div></div>
+<div class="pain pickout">Can't see what could make a meal<div class="small">2 of 3 users · top for 2</div><span class="chip pick">Model's pick: top pain</span> <span class="why">Why?</span></div>
+<div class="pain">Only notices when too late<div class="small">2 of 3 users · top for 1</div></div>
+</div>
+<div class="box" style="margin-top:8px;border-color:#7f77dd"><b>Why "Can't see what could make a meal"?</b> Two of three users chose it first, it happens most days and hurts most, and it also covers "older food hidden at the back". Could be wrong if: Carla's case (plans that change) is the more common one.</div>
+<div style="text-align:right;margin-top:8px"><button class="primary">Finish merge</button></div>
+</div>
+
+<h2>Consolidated board (C1 · The wall)</h2>
+<div class="panel">
+<div class="bar"><span class="now">C1 The wall</span><span>C2 Target</span><span>C3 Options</span><span>C4 Assumptions</span><span>C5 MVP</span></div>
+<p style="margin:0 0 2px;font-weight:600">Shared households who improvise · 3 interviews merged</p>
+<p class="muted" style="margin:0 0 10px">Outcome: less food wasted at home · Ana, Ben, Carla</p>
+<div class="g4">
+<div class="lbl">Stage</div>
+<div class="stage">Shop for the week</div><div class="stage">Put food away</div><div class="stage">Decide dinner</div><div class="stage">Clear the fridge</div>
+<div class="lbl">They said</div>
+<div class="col"><div class="fact">Buys from a list <span class="who">— Ana</span></div><div class="fact">Buys on the way home <span class="who">— Ben</span></div></div>
+<div class="fact">New at the front <span class="who">— Ana, Carla</span></div>
+<div class="col"><div class="fact">Sees nothing quick <span class="who">— Ana, Ben</span></div><div class="fact">Orders a takeaway <span class="who">— Ana</span></div></div>
+<div class="fact">Throws food out <span class="who">— all 3</span></div>
+<div class="lbl">Pain</div>
+<div class="pain">Buys the same thing twice<div class="small">1 of 3 users</div></div>
+<div class="pain">Older food hidden at the back<div class="small">2 of 3 users</div></div>
+<div class="pain top">Can't see what could make a meal<div class="small">3 of 3 users · top for 2 · Most days · High</div></div>
+<div class="pain">Only notices when too late<div class="small">2 of 3 users · top for 1</div></div>
+</div>
+<p class="small muted">Read-only: built from the merged tree. Choosing happens in C2 (see chg041-c2-prioritize.html).</p>
+</div>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-039 mockup: step 8, the story interview</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>.opt{background:#f4f5f7;border:1px solid #dcdde0;border-radius:8px;padding:10px;display:flex;gap:10px}.story{background:#f4f5f7;border:1px dashed #b4b2a9;border-radius:8px;padding:10px;display:flex;gap:10px;margin-top:6px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}</style></head>
+<body>
+<h1>CHG-039 · Step 8 (Persona) as the story interview</h1>
+<p class="sub">Block B with the user ends here. Steps 9–11 move to the trio (CHG-040).</p>
+
+<div class="panel">
+<p style="margin:0;font-size:16px;font-weight:600">Step 8 · Persona <span class="small muted" style="font-weight:400">· 👥 Shared households who improvise</span></p>
+<p class="tip">💡 Ask for the last time first; read a story only if they get stuck.</p>
+<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><b>Who are you talking to?</b> <span class="box" style="padding:4px 8px">Mum of two, works full time</span></div>
+<div class="opt"><input type="checkbox" aria-label="Ask"><span style="font-size:14px">Tell me about the last time you found food you'd forgotten at the back of the fridge.</span></div>
+<p class="small muted" style="margin:10px 0 0 24px">If no answer: ⚠️ read one only to get them started (saying it can lead the user)</p>
+<div style="margin-left:24px">
+<div class="story"><input type="checkbox" aria-label="Pick"><div><p style="margin:0;line-height:1.6"><i>Last Thursday she got home tired and opened the fridge to see what she could make. She moved the jars, checked the boxes at the back and found chicken past its date, so she threw it away. In the end she ordered a delivery. They once tried a list on the fridge door, but nobody kept it up.</i></p>
+<div class="chips"><span class="chip ok">✓ What happened</span><span class="chip ok">✓ Step by step</span><span class="chip ok">✓ Frictions</span><span class="chip ok">✓ Alternatives</span></div></div></div>
+<div class="story"><input type="checkbox" aria-label="Pick"><div><p style="margin:0;line-height:1.6"><i>On Saturday her partner did the big shop while she bought bread and milk on the way home. That evening they found two of everything and no room on the shelves, so the older things went to the back. A week later half of it was gone off. They had tried a shared shopping app, but only one of them used it.</i></p>
+<div class="chips"><span class="chip ok">✓ What happened</span><span class="chip ok">✓ Step by step</span><span class="chip ok">✓ Frictions</span><span class="chip ok">✓ Alternatives</span></div></div></div>
+<div class="story"><input type="checkbox" aria-label="Pick"><div><p style="margin:0;line-height:1.6"><i>After the family lunch on Sunday she put the leftovers in boxes and pushed them to the back. On Wednesday she cooked pasta again because she didn't remember the boxes. On Friday she opened them and had to throw them out. She used to write the date on the lids, but stopped.</i></p>
+<div class="chips"><span class="chip ok">✓ What happened</span><span class="chip ok">✓ Step by step</span><span class="chip ok">✓ Frictions</span><span class="chip ok">✓ Alternatives</span></div></div></div>
+</div>
+<p class="small muted">Three or more stories, MECE, one paragraph each in the third person, never restating the segment or the player. Each must show all four chips green; a story missing a part is redrafted once.</p>
+</div>
+
+<h2>After the user's real answer</h2>
+<div class="panel">
+<p class="small muted" style="margin:0 0 4px;letter-spacing:.03em">THEIR ANSWER</p>
+<div class="box">"On Sunday I cleaned the fridge and found two yoghurts and half a lasagne gone off. I felt bad and threw it all out."</div>
+<div class="chips"><span class="chip ok">✓ What happened</span><span class="chip warn">· Step by step</span><span class="chip ok">✓ Frictions</span><span class="chip warn">· Alternatives</span> <span class="small muted">(the model judges; the PM can click a chip to correct it)</span></div>
+<p class="small muted" style="margin:10px 0 4px">Ask only what is missing:</p>
+<div class="opt" style="margin-bottom:6px"><input type="checkbox" aria-label="Ask"><span>What did you do first when you opened it? And after that?</span></div>
+<div class="opt"><input type="checkbox" aria-label="Ask"><span>Had you tried another way to keep track of what's in the fridge?</span></div>
+</div>
+</body></html>

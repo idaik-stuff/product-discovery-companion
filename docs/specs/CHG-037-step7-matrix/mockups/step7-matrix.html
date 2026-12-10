@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-037 mockup: step 7 as a matrix</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>
+.mx { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 6px; max-width: 760px; }
+.vert { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: #6a6f76; }
+.in { display: grid; grid-template-columns: 110px minmax(0,1fr) minmax(0,1fr); gap: 6px; }
+.hd { text-align: center; font-weight: 600; padding: 6px; background: #f4f5f7; border-radius: 6px; }
+.cell { background: #faeeda; border: 1px solid #ef9f27; border-radius: 6px; padding: 8px; }
+.cell.pk { border: 2px solid #7f77dd; }
+</style></head>
+<body>
+<h1>CHG-037 · Step 7 (Segments and target) as a matrix</h1>
+<p class="sub">Replaces the CHG-033 list. Two independent dimensions as labelled axes, one sentence explaining the cut, no pick box.</p>
+<div class="panel">
+<p style="margin:0;font-size:16px;font-weight:600">Step 7 · Segments and target</p>
+<p class="tip">💡 We cut the player on two dimensions. Pick one segment; the others wait for a later round.</p>
+<div class="box" style="margin-bottom:12px">Households, cut by <b>how they decide what to cook</b> and <b>who manages the food</b>.</div>
+<div class="mx">
+<div></div><div style="text-align:center" class="muted">Who manages the food →</div>
+<div class="vert">How they decide what to cook →</div>
+<div class="in">
+<div></div><div class="hd">Several people share</div><div class="hd">One person manages</div>
+<div class="hd" style="align-self:center">Improvise</div>
+<div class="cell pk"><input type="checkbox" aria-label="Pick"> <span class="chip pick">Model's pick</span><div style="margin-top:4px">Shared households who improvise</div><div class="small muted"><i>Nobody sees the whole fridge</i></div><span class="why">Why?</span></div>
+<div class="cell"><input type="checkbox" aria-label="Pick"> <span class="chip runner">Runner-up</span><div style="margin-top:4px">One manager who improvises</div><div class="small muted"><i>Leftovers get lost</i></div><span class="why">Why?</span></div>
+<div class="hd" style="align-self:center">Plan ahead</div>
+<div class="cell"><input type="checkbox" aria-label="Pick"><div style="margin-top:4px">Shared households who plan</div><div class="small muted"><i>Shoppers still clash</i></div><span class="why">Why?</span></div>
+<div class="cell"><input type="checkbox" aria-label="Pick"><div style="margin-top:4px">One manager who plans</div><div class="small muted"><i>Wastes the least</i></div><span class="why">Why?</span></div>
+</div></div>
+<h2 style="font-size:12px;color:#6a6f76;letter-spacing:.03em">OPEN QUESTION</h2>
+<div class="box"><input type="checkbox" aria-label="Ask"> Which of these households should we target first?</div>
+<p class="small muted">"Why?" opens the five criteria lines (goal, size, why us, problem strength, learn soon) and, on the pick, "Could be wrong if". With 2×3 there are three columns or three rows.</p>
+</div>
+</body></html>

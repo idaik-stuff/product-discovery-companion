@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-042 mockup: C3 Options, the lever wall</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>
+.i{border-radius:4px;padding:6px;font-size:12px;box-sizing:border-box;min-height:84px}
+.t{background:#c0dd97;color:#173404}.e{background:#cecbf6;color:#26215c}.u{background:#fac775;color:#412402}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:8px;min-width:560px}
+.ans{font-size:10px;margin-top:3px;opacity:.85}
+</style></head>
+<body>
+<h1>CHG-042 · C3 Options</h1>
+<p class="sub">From the target to three options that solve it in different ways. The model searches wide and checks itself; its checks on the trio's ideas are flags only.</p>
+<div class="panel">
+<div class="bar"><span class="done">✓ C1 The wall</span><span class="done">✓ C2 Target</span><span class="now">C3 Options</span><span>C4 Assumptions</span><span>C5 MVP</span></div>
+<div class="box" style="margin-bottom:6px;background:#ece5fb;border-color:#b9a7ea"><span class="muted">Product goal</span> <b>Less food wasted at home</b> <span class="small muted">· what every option must move</span></div>
+<div class="pain" style="height:auto;margin-bottom:6px">Target: <b>Can't see what could make a meal</b> · 2 of 3 users</div>
+<div class="box" style="margin-bottom:12px"><span class="muted">How might we</span> make cooking what Ana has easier than ordering a takeaway when she gets home tired? <span class="chip sug">written by the model · edit</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span><b>The lever wall</b> <span class="small muted">· ideas sorted by where they act on the problem: before it, in the moment, or what makes it possible</span></span><span><button>+ Add an idea</button> <button>Ask the Explorer</button></span></div>
+<p class="tip" style="margin:0 0 8px">💡 Pick three that solve the target in different ways, not three features of one idea. One from each column is a good way to get there, not a rule: a column may have no strong idea.</p>
+<div class="wall">
+<div><b>Information</b> <span class="muted">· know what she has (enabler)</span></div>
+<div><b>Decision</b> <span class="muted">· a quick idea in the moment (during)</span></div>
+<div><b>Before</b> <span class="muted">· the right food from the start (prevent)</span></div>
+<div class="col">
+<div class="i e"><input type="checkbox" aria-label="Pick"> Fridge cam: see inside from the phone <span class="chip pick">Model's pick</span><div class="small" style="opacity:.8">Explorer</div><div class="ans">Answers: "I see nothing quick" — Ana</div></div>
+<div class="i t"><input type="checkbox" aria-label="Pick"> Clear boxes with a date strip<div class="small" style="opacity:.8">Development</div><div class="ans">Answers: "leftovers in boxes at the back" — Carla</div><span class="chip warn">⚠ not the target's moment</span></div>
+</div>
+<div class="col">
+<div class="i t"><input type="checkbox" aria-label="Pick"> Snap &amp; cook: a photo gives 3 meals <span class="chip pick">Model's pick</span><div class="small" style="opacity:.8">Design</div><div class="ans">Answers: "nothing goes together" — Ben</div></div>
+<div class="i t"><input type="checkbox" aria-label="Pick"> Recipe steps on the fridge door<div class="small" style="opacity:.8">Development</div><div class="ans">Answers: "I see nothing quick" — Ana</div><span class="chip warn">⚠ a feature of Snap &amp; cook</span></div>
+<div class="i u"><input type="checkbox" aria-label="Pick"> "Something that tells me what to cook"<div class="small" style="opacity:.8">Ana · said in the interview</div></div>
+</div>
+<div class="col">
+<div class="i e"><input type="checkbox" aria-label="Pick"> Grocery list built from what's left <span class="chip pick">Model's pick</span><div class="small" style="opacity:.8">Explorer</div><div class="ans">Answers: "I buy what the list says" — Ana</div></div>
+<div class="i t"><input type="checkbox" aria-label="Pick"> Cheaper delivery for families<div class="small" style="opacity:.8">PM</div><div class="ans">Answers: —</div><span class="chip warn">⚠ doesn't make cooking easier</span></div>
+</div>
+</div>
+<p class="small muted">Green = the trio · purple = the Solution Explorer · orange = said in an interview (never pre-ticked). ⚠ = the critic's flag, never a block. Nothing comes ticked. Open: Explorer ideas visible from the start or after the trio's own; keep the model's pick of three.</p>
+
+<h2>The three options (one row each)</h2>
+<table style="min-width:620px">
+<thead><tr><th style="width:20%">Option</th><th>How it solves</th><th>Differs</th><th>Story map</th></tr></thead>
+<tbody>
+<tr><td><b>Fridge cam</b><div><span class="chip warn">⚠ Guardrail: what's inside must not be shared</span></div></td><td>Shows what's there before she gives up</td><td>Information only; no meal ideas</td><td>tired at home › open app › see inside › decide</td></tr>
+<tr><td><b>Snap &amp; cook</b></td><td>Turns what she has into 3 quick meals</td><td>Any phone photo; no camera needed</td><td>snap the shelf › 3 meals › pick one › steps</td></tr>
+<tr><td><b>Grocery list from what's left</b></td><td>She buys what makes meals with what's left</td><td>Acts before the problem</td><td>Sunday › list from leftovers › shop › meals ready</td></tr>
+</tbody></table>
+<div class="chip ok" style="display:block;margin-top:8px;padding:4px 8px">✓ Each one can be built without the others: three real alternatives.</div>
+<div class="box" style="margin-top:12px;background:#f4f5f7"><b>What you see here</b><table style="width:auto;margin-top:4px"><tbody><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">The lever wall</th><td style="padding:3px 0;border:none;color:#4b4f55">Ideas sorted by where they act on the problem: Information (what makes it possible: knowing what she has), Decision (in the moment), Before (preventing it).</td></tr><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">Colours</th><td style="padding:3px 0;border:none;color:#4b4f55">Green: written by the trio (PM, design, development). Purple: proposed by the Solution Explorer. Orange: said by a user in an interview (never pre-ticked).</td></tr><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">Answers</th><td style="padding:3px 0;border:none;color:#4b4f55">What a user said that this idea responds to, with who said it.</td></tr><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">⚠ flags</th><td style="padding:3px 0;border:none;color:#4b4f55">The critic's warnings: not the target's moment, a feature of another idea, does not answer the target. They never block.</td></tr><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">Model's pick</th><td style="padding:3px 0;border:none;color:#4b4f55">The three the model would compare: different approaches with the best chance to solve the target.</td></tr><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">How it solves</th><td style="padding:3px 0;border:none;color:#4b4f55">In one or two sentences, how the option makes the target opportunity go away for the user.</td></tr><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">Differs</th><td style="padding:3px 0;border:none;color:#4b4f55">What makes this option a different approach from the other two (not a variation of one of them).</td></tr><tr><th style="text-align:left;padding:3px 12px 3px 0;border:none;white-space:nowrap;vertical-align:top">Story map</th><td style="padding:3px 0;border:none;color:#4b4f55">The steps the user would go through with this option, from start to end, in a few words each.</td></tr></tbody></table></div>
+<div style="text-align:right;margin-top:8px"><button class="primary">Next: C4 Assumptions →</button></div>
+<p class="small muted">No impact or effort here: they move to the MVP step (CHG-043).</p>
+</div>
+</body></html>

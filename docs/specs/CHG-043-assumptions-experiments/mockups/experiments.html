@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-043 mockup: experiments with results, impact and effort · CHG-043 mockup: experiments and choosing one solution</title><style>
+/* Shared style for the 2026-11-12 review mockups (static, made-up fridge example). */
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f7f7f5; color: #1f2328; margin: 0; padding: 24px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 15px; font-weight: 600; margin: 24px 0 6px; }
+.sub { color: #6a6f76; margin: 0 0 14px; }
+.panel { background: #fff; border: 1px solid #dcdde0; border-radius: 12px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+.muted { color: #6a6f76; }
+.small { font-size: 11px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bar span { border-radius: 6px; padding: 3px 8px; background: #eceef1; color: #6a6f76; }
+.bar .done { background: #e3f1dc; color: #27500a; }
+.bar .now { background: #dbe5fb; color: #1e3f9c; font-weight: 600; }
+.tip { color: #6a6f76; margin: 2px 0 10px; }
+/* post-its */
+.stage { background: #b5d4f4; color: #042c53; border-radius: 4px; padding: 8px; font-weight: 600; }
+.fact { background: #fac775; color: #412402; border-radius: 4px; padding: 6px; height: 54px; box-sizing: border-box; overflow: hidden; }
+.pain { background: #f4c0d1; color: #4b1528; border: 1px solid #993556; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.pain.top { border-width: 2px; }
+.drop { background: #d3d1c7; color: #444441; border: 1px solid #888780; border-radius: 4px; padding: 6px; height: 66px; box-sizing: border-box; overflow: hidden; }
+.who { opacity: .7; }
+.col { display: flex; flex-direction: column; gap: 5px; }
+.lbl { color: #6a6f76; padding-top: 6px; }
+/* chips */
+.chip { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 11px; }
+.chip.pick { background: #eeedfe; color: #3c3489; border: 1px solid #7f77dd; }
+.chip.runner { background: #fff; color: #6a6f76; border: 1px solid #b4b2a9; }
+.chip.topc { background: #fde68a; color: #78350f; }
+.chip.sug { background: #dbe5fb; color: #1e3f9c; }
+.chip.ok { background: #e3f1dc; color: #27500a; }
+.chip.warn { background: #faeeda; color: #633806; }
+.chip.rep { background: #faeeda; color: #633806; }
+.why { color: #2f5bd3; font-size: 12px; }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 6px; font-weight: 600; color: #6a6f76; border-bottom: 1px solid #b4b2a9; }
+td { padding: 6px; vertical-align: top; border-top: 1px solid #e3e4e7; }
+.box { background: #f4f5f7; border: 1px solid #dcdde0; border-radius: 8px; padding: 10px 12px; }
+.pickout { outline: 2px solid #7f77dd; outline-offset: 1px; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #b4b2a9; background: #fff; border-radius: 6px; }
+button.primary { background: #2f5bd3; color: #fff; border-color: #2f5bd3; }
+</style>
+<style>.op{border-left:6px solid;padding-left:6px;font-weight:600}</style></head>
+<body>
+<h1>CHG-043 · Experiments, their results, then one solution goes forward</h1>
+<p class="sub">After choosing the critical assumptions in the matrix. Each experiment gets what happened and whether it met its criterion; each option shows its user impact and effort to break a tie. The chosen solution is the MVP; C5 drafts it.</p>
+<div class="panel">
+<div class="bar"><span class="done">✓ C4 Assumptions</span><span class="now">Experiments</span><span>C5 MVP</span></div>
+<p style="margin:0 0 2px;font-size:14px;font-weight:600">Quick experiments for the critical assumptions</p>
+<p class="muted" style="margin:0 0 10px">No code, 48–72 hours, on real behaviour. Write what happened; then choose the one solution that goes forward.</p>
+<div style="overflow-x:auto">
+<table style="min-width:980px">
+<thead><tr><th style="width:30px"></th><th style="width:11%">Option</th><th style="width:16%">Critical assumption</th><th style="width:22%">Quick experiment (no code)</th><th style="width:13%">Success if…</th><th style="width:15%">What happened</th><th style="width:8%">Met?</th><th style="width:15%">Impact · Effort</th></tr></thead>
+<tbody>
+<tr><td><input type="radio" name="sol" aria-label="Choose Fridge cam"></td><td><div class="op" style="border-left-color:#0f6e56">Fridge cam</div></td>
+<td>Is seeing what's inside enough for her to decide dinner, with no recipes?</td>
+<td>Ask 10 users to look at a photo of their own fridge when they get home tired at 8 pm.</td>
+<td>At least <b>6 of 10</b> decide what to cook straight away.</td>
+<td>"4 of 10 decided; the rest still ordered." <span class="muted small">(the trio)</span></td>
+<td><select><option>No</option></select></td>
+<td>Impact <select><option>Medium</option></select><br>Effort <select><option>High</option></select> <span class="chip sug">suggested</span></td></tr>
+<tr style="background:#f6f4ff"><td rowspan="2"><input type="radio" name="sol" checked aria-label="Choose Snap and cook"></td><td rowspan="2"><div class="op" style="border-left-color:#993c1d">Snap &amp; cook</div><div class="small muted">2 critical assumptions</div></td>
+<td>Will she take a photo of the fridge when she gets home tired?</td>
+<td>Ask 10 users to send a photo of their fridge on 3 evenings in a row, for 3 quick recipes written by hand.</td>
+<td>At least <b>7 of 10</b> send it on 2 of the 3 days.</td>
+<td>"8 of 10 sent it on 2 days or more."</td>
+<td><select><option>Yes</option></select></td>
+<td rowspan="2">Impact <select><option>High</option></select><br>Effort <select><option>Medium</option></select></td></tr>
+<tr style="background:#f6f4ff">
+<td>Will she cook one of the 3 meals instead of ordering?</td>
+<td>The same 10 users: count who cooks one of the 3 meals that evening, by a photo of the plate.</td>
+<td>At least <b>5 of 10</b> cook one on 2 evenings.</td>
+<td>"6 of 10 cooked one on 2 evenings."</td>
+<td><select><option>Yes</option></select></td></tr>
+<tr><td><input type="radio" name="sol" aria-label="Choose Grocery list"></td><td><div class="op" style="border-left-color:#534ab7">Grocery list</div></td>
+<td>Will she go through her leftovers every Sunday?</td>
+<td>Message 10 users on Sunday asking for 3 leftover ingredients; send back a list with 3 dinners.</td>
+<td>At least <b>6 of 10</b> send them and cook 2 of the dinners by Wednesday.</td>
+<td>"7 of 10 sent them; 5 cooked 2."</td>
+<td><select><option>Unclear</option></select></td>
+<td>Impact <select><option>High</option></select><br>Effort <select><option>Low</option></select> <span class="chip sug">suggested</span></td></tr>
+</tbody></table>
+</div>
+<div class="box" style="margin-top:10px">Why this one <span class="muted small">(the MVP's reason)</span><br><input style="width:100%;margin-top:4px;font:inherit;padding:4px" value="It met its criterion and has high impact for medium effort."></div>
+<div style="text-align:right;margin-top:10px"><button class="primary">Go forward with this solution → MVP</button></div>
+<div class="box" style="margin-top:12px;background:#f4f5f7"><b>What you see here</b>
+<table style="width:auto;margin-top:4px"><tbody>
+<tr><th style="text-align:left;padding:2px 12px 2px 0;border:none">What happened</th><td style="border:none">What the trio saw when the experiment ran, in a line. Optional.</td></tr>
+<tr><th style="text-align:left;padding:2px 12px 2px 0;border:none">Met?</th><td style="border:none">Whether it met its "success if": Yes, No or Unclear, set by the trio. The assumption's card shows it; it moves on the map only on the trio's click.</td></tr>
+<tr><th style="text-align:left;padding:2px 12px 2px 0;border:none">Impact · Effort</th><td style="border:none">How much the option changes things for the user, and how hard it is to build (High, Medium, Low). Suggested by the model until the trio sets them. They break a tie between options that passed.</td></tr>
+</tbody></table></div>
+<p class="small muted">One row per assumption ticked on the matrix: 1 or 2 per solution (at most 2; the model recommends at least 1), so 3 to 6 rows. With two, the option, its radio and its impact · effort span both rows. The chosen solution is the MVP; C5 drafts it.</p>
+</div>
+</body></html>
